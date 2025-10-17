@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-
   postgres:
     image: postgis/postgis:15-3.3
     container_name: Postgres
@@ -11,23 +10,36 @@ services:
       POSTGRES_DB: meteo-sphere
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d:ro
     ports:
       - "5432:5432"
     networks:
       - backend
 
+  redis:
+    image: redis:7-alpine
+    container_name: Redis
+    ports:
+      - "6379:6379"
+    networks:
+      - backend
+    volumes:
+      - redis-data:/data
+
   backend:
     container_name: Springboot
     build:
-      context: ./backend
-      dockerfile: Dockerfile.local
-    platform: linux/amd64
+      context: .
+      dockerfile: backend/DockerFile
     depends_on:
       - postgres
+      - redis
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/meteo-sphere
       SPRING_DATASOURCE_USERNAME: admin
       SPRING_DATASOURCE_PASSWORD: meteosphere2
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
     ports:
       - "8080:8080"
     networks:
@@ -52,19 +64,7 @@ services:
     environment:
       DATABASE_URL: postgresql://admin:meteosphere2@postgres:5432/meteo-sphere
     ports:
-      - "5002:5000"
-    networks:
-      - backend
-
-  stats:
-    container_name: Stats
-    image: python:3.11-slim
-    depends_on:
-      - postgres
-    environment:
-      DATABASE_URL: postgresql://admin:meteosphere2@postgres:5432/meteo-sphere
-    ports:
-      - "5003:5001"
+      - "5000:5000"
     networks:
       - backend
 
@@ -80,6 +80,7 @@ services:
 
 volumes:
   pgdata:
+  redis-data:
 
 networks:
   backend:
