@@ -22,7 +22,8 @@ CREATE TABLE STATION
     nom            VARCHAR(255),
     latitude       DECIMAL(9, 6),
     longitude      DECIMAL(9, 6),
-    geom           GEOMETRY(POINT, 4326) altitude INT,
+    geom           GEOMETRY(POINT, 4326),
+    altitude INT,
     id_departement INT NOT NULL,
     CONSTRAINT fk_departement
         FOREIGN KEY (id_departement)
