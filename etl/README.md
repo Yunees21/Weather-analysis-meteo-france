@@ -9,7 +9,7 @@ Prérequis:
 Installation:
  -cloner le projet
 
-Utilisation
+Utilisation:
  -cd etl
  -pip install -r requirement.txt
  -python scripts/tester_connexion.py
