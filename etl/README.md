@@ -10,14 +10,14 @@ Installation:
 -cloner le projet
 
 Utilisation:
--cd etl
--pip install -r requirement.txt
--python scripts/tester_connexion.py
--python scripts/obtenir_manifeste.py
--head -n 51 donnees/manifestes/manifeste.csv > donnees/manifestes/tmp.csv && mv donnees/manifestes/tmp.csv donnees/manifestes/manifeste.csv //pour recup par exemple 51 departement
--python scripts/telecharger_et_concatener.py
--python scripts/nettoyer_parquet.py
--python scripts/charger_postgres_schema_equipe.py [max de ligne que vous voulez recup(observation)] 
+- cd etl
+- pip install -r requirement.txt
+- python scripts/tester_connexion.py
+- python scripts/obtenir_manifeste.py
+- head -n 51 donnees/manifestes/manifeste.csv > donnees/manifestes/tmp.csv && mv donnees/manifestes/tmp.csv donnees/manifestes/manifeste.csv //pour recup par exemple 51 departement
+- python scripts/telecharger_et_concatener.py
+- python scripts/nettoyer_parquet.py
+- python scripts/charger_postgres_schema_equipe.py [max de ligne que vous voulez recup(observation)] 
 
 
 
