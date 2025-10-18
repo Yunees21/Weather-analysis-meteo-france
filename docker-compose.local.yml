@@ -51,6 +51,10 @@ services:
       - postgres
     environment:
       DATABASE_URL: postgresql://admin:meteosphere2@postgres:5432/meteo-sphere
+    volumes:
+      - ./etl:/app
+    working_dir:  /app
+    command:  tail -f /dev/null
     ports:
       - "5002:5000"
     networks:
