@@ -10,8 +10,7 @@ Installation:
 -cloner le projet
 
 Utilisation:
-- cd etl
-- pip install -r requirement.txt
+- pip install -r requirements.txt
 - python scripts/tester_connexion.py
 - python scripts/obtenir_manifeste.py
 - head -n 51 donnees/manifestes/manifeste.csv > donnees/manifestes/tmp.csv && mv donnees/manifestes/tmp.csv donnees/manifestes/manifeste.csv //pour recup par exemple 51 departement
