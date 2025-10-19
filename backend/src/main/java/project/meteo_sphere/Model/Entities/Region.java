@@ -27,7 +27,8 @@ public class Region {
     /**
      * Default constructor.
      */
-    public Region() {}
+    public Region() {
+    }
 
     /**
      * Gets the unique id of the region.
@@ -82,4 +83,20 @@ public class Region {
     public void setDepartements(List<Departement> departements) {
         this.departements = departements;
     }
+
+    
+    /**
+     * ToString method
+     * 
+     * @return The entity as a string
+     */
+    @Override
+    public String toString() {
+        return "Region{" +
+                "id_region=" + id_region +
+                ", nom='" + nom + '\'' +
+                ", departementsCount=" + (departements != null ? departements.size() : 0) +
+                '}';
+    }
+
 }
