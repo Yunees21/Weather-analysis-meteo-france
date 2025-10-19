@@ -18,7 +18,7 @@ public class Departement {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id_departement;
 
-    @Column(name = "nom")
+    @Column(name = "nom", unique = true)
     private String nom;
 
     @ManyToOne
