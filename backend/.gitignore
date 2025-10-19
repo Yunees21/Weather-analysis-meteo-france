@@ -33,4 +33,5 @@ build/
 .vscode/
 
 ### Mac ###
-Dockerfile.local
+DockerFile.local
+docker-compose.local.yml
