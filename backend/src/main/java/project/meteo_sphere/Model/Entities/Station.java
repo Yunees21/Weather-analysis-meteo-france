@@ -3,6 +3,8 @@ package project.meteo_sphere.Model.Entities;
 import jakarta.persistence.*;
 import java.util.List;
 
+import org.springframework.data.geo.Point;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
@@ -31,6 +33,9 @@ public class Station {
 
     @Column(name = "altitude")
     private Integer altitude;
+
+    @Column(name = "geom", columnDefinition = "geometry(Point,4326)")
+    private Point geom;
 
     @ManyToOne
     @JoinColumn(name = "id_departement", nullable = false)
@@ -192,5 +197,13 @@ public class Station {
      */
     public void setObservations(List<Observation> observations) {
         this.observations = observations;
+    }
+
+    public Point getGeom() {
+        return geom;
+    }
+
+    public void setGeom(Point geom) {
+        this.geom = geom;
     }
 }
