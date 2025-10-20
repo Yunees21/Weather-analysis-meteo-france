@@ -1,0 +1,56 @@
+package project.meteo_sphere.Controllers;
+
+import java.util.concurrent.CompletableFuture;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import project.meteo_sphere.Model.Entities.Region;
+import project.meteo_sphere.Model.Services.Region.IRegionService;
+
+/**
+ * REST controller for managing Region entities.
+ * All routes are prefixed with /region.
+ */
+@RestController
+@RequestMapping("/region")
+public class RegionController {
+    private final IRegionService regionService;
+
+    /*
+     * Constructor for RegionController.
+     * 
+     * @param regionService the service handling region operations
+     */
+    public RegionController(IRegionService regionService) {
+        this.regionService = regionService;
+    }
+
+    /**
+     * Gets a region by its id.
+     *
+     * @param id the id of the region
+     * @return ResponseEntity containing the region if found, or 404 if not found
+     */
+    @GetMapping("/{id}")
+    public CompletableFuture<ResponseEntity<Region>> findByIdRegion(@PathVariable Integer id) {
+
+    CompletableFuture<Region> reg = this.regionService.findByIdRegion(id);
+
+    CompletableFuture<ResponseEntity<Region>> responseFuture = reg.thenApply(region -> {
+        ResponseEntity<Region> response;
+        if (region != null) {
+            response = ResponseEntity.ok(region);
+        } else {
+            response = ResponseEntity.notFound().build();
+        }
+        return response;
+    });
+
+    return responseFuture;
+}
+
+}
