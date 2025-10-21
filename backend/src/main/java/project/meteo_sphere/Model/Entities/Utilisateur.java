@@ -1,7 +1,8 @@
 package project.meteo_sphere.Model.Entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.*;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  * Représente un utilisateur dans l'application.
@@ -31,10 +32,9 @@ public class Utilisateur {
     @Column(name = "mail", unique = true, nullable = false)
     private String mail;
 
-    @JsonIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "mot_de_passe", nullable = false)
     private String motDePasse;
-
 
     @Column(name = "role_utilisateur")
     private String roleUtilisateur;
@@ -47,7 +47,7 @@ public class Utilisateur {
     public void setRoleUtilisateur(String roleUtilisateur) {
         this.roleUtilisateur = roleUtilisateur;
     }
-    
+
     public Integer getIdUtilisateur() {
         return id_utilisateur;
     }
