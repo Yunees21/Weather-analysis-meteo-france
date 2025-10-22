@@ -26,7 +26,6 @@ public class ObservationController {
                 return ResponseEntity.status(404).body("Observation not found");
             }
         } catch (Exception e) {
-            e.printStackTrace(); // <== ça affichera la vraie cause dans les logs
             return ResponseEntity.status(500).body("Internal server error: " + e.getMessage());
         }
     }
