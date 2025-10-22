@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import project.meteo_sphere.Model.Entities.Station;
 import project.meteo_sphere.Repositories.StationRepository;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @Service
@@ -22,5 +23,13 @@ public class StationService implements IStationService {
         Station station = repository.findById(id).orElse(null);
 
         return CompletableFuture.completedFuture(station);
+    }
+
+
+    @Async
+    public CompletableFuture<List<Station>> findAllStations() {
+        List<Station> stations = repository.findAll();
+
+        return CompletableFuture.completedFuture(stations);
     }
 }

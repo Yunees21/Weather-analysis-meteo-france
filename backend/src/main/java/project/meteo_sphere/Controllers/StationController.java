@@ -1,5 +1,6 @@
 package project.meteo_sphere.Controllers;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -8,18 +9,16 @@ import org.springframework.web.bind.annotation.RestController;
 import project.meteo_sphere.Model.Entities.Station;
 import project.meteo_sphere.Model.Services.Station.IStationService;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/stations")
 public class StationController {
 
-    private final IStationService service;
+    @Autowired
+    private IStationService service;
 
-
-    public StationController(IStationService service) {
-        this.service = service;
-    }
 
     @GetMapping("/{id}")
     public CompletableFuture<ResponseEntity<Station>> findByStationId(@PathVariable Integer id) {
@@ -32,6 +31,13 @@ public class StationController {
                 return ResponseEntity.notFound().build();
             }
         });
+    }
+
+    @GetMapping
+    public CompletableFuture<ResponseEntity<Iterable<Station>>> findAll() {
+        CompletableFuture<List<Station>> stationsFuture = this.service.findAllStations();
+
+        return stationsFuture.thenApply(stations -> ResponseEntity.ok(stations));
     }
 
 
