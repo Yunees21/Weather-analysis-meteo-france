@@ -4,7 +4,7 @@ Pipeline d'**Extraction**, **Transformation** et **Chargement** (ETL) des donné
 
 ---
 
-## 🐳 Méthode 1 : Utilisation avec Docker
+## Méthode 1 : Utilisation avec Docker
 
 ### Prérequis
 - Docker
@@ -60,45 +60,7 @@ cd meteo-sphere/etl
 
 ---
 
-## Méthode 2 : Installation locale (Sans Docker)
-
-### Prérequis
-- Python 3.10+
-- PostgreSQL 13+ (service actif)
-- Accès Internet
-- `pip` et `venv`
-
-### Installation
-
-1. **Cloner le projet**
-   ```bash
-   git clone git@gitlabvigan.iem:m1projettutore2025-2026-groupe2/meteo-sphere.git
-   cd meteo-sphere/etl
-   ```
-
-2. **Créer un environnement virtuel**
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # Linux/macOS
-   # ou
-   .venv\Scripts\activate     # Windows
-   ```
-
-3. **Installer les dépendances**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Configurer les variables d'environnement**
-   ```bash
-   cp .env.example .env
-   ```
-
-   Modifiez le fichier `.env` avec vos paramètres de connexion PostgreSQL.
-
----
-
-## 📁 Structure de l'ETL
+## Structure de l'ETL
 
 ```
 meteo-sphere/
