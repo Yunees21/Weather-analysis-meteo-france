@@ -31,12 +31,31 @@ public class ObservationController {
     }
 
     @GetMapping("/station/{idStation}")
-    public List<Observation> getObservationsByStation(@PathVariable Integer idStation) {
-        return observationService.getByStation(idStation);
+    public ResponseEntity<?> getObservationsByStation(@PathVariable Integer idStation) {
+        try {
+            List<Observation> observations = observationService.getByStation(idStation);
+            if (observations != null && !observations.isEmpty()) {
+                return ResponseEntity.ok(observations);
+            } else {
+                return ResponseEntity.status(404).body("Aucune observation trouvée pour cette station");
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Erreur interne du serveur : " + e.getMessage());
+        }
     }
 
     @GetMapping("/periode/{idPeriode}")
-    public List<Observation> getObservationsByPeriode(@PathVariable Integer idPeriode) {
-        return observationService.getByPeriode(idPeriode);
+    public ResponseEntity<?> getObservationsByPeriode(@PathVariable Integer idPeriode) {
+        try {
+            List<Observation> observations = observationService.getByPeriode(idPeriode);
+            if (observations != null && !observations.isEmpty()) {
+                return ResponseEntity.ok(observations);
+            } else {
+                return ResponseEntity.status(404).body("Aucune observation trouvée pour cette période");
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Erreur interne du serveur : " + e.getMessage());
+        }
     }
+
 }
