@@ -16,7 +16,7 @@ public class Departement {
     @Id
     @Column(name = "id_departement")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id_departement;
+    private Integer idDepartement;
 
     @Column(name = "nom", unique = true)
     private String nom;
@@ -40,16 +40,16 @@ public class Departement {
      * @return department id
      */
     public Integer getIdDepartement() {
-        return id_departement;
+        return idDepartement;
     }
 
     /**
      * Sets the unique id of the department.
      *
-     * @param id_departement department id
+     * @param idDepartement department id
      */
-    public void setIdDepartement(Integer id_departement) {
-        this.id_departement = id_departement;
+    public void setIdDepartement(Integer idDepartement) {
+        this.idDepartement = idDepartement;
     }
 
     /**
