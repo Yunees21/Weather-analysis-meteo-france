@@ -1,7 +1,5 @@
 package project.meteo_sphere.RegionTests;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import java.util.Optional;
 
 import org.junit.jupiter.api.Assertions;
@@ -33,5 +31,24 @@ class RegionRepositoryTest {
         Optional<Region> found = regionRepository.findById(region.getIdRegion());
         Assertions.assertTrue(found.isPresent());
         Assertions.assertEquals("Occitanie", found.get().getNom());
+
+        Optional<Region> notFound = regionRepository.findById(999);
+        Assertions.assertFalse(notFound.isPresent());
+    }
+
+
+    @Test
+    void testFindByNom() {
+        Region region = new Region();
+        region.setNom("Occitanie");
+        entityManager.persistAndFlush(region);
+
+        Optional<Region> found = regionRepository.findByNom("Occitanie");
+        Assertions.assertTrue(found.isPresent());
+        Assertions.assertEquals("Occitanie", found.get().getNom());
+
+        Optional<Region> notFound = regionRepository.findByNom("Inexistante");
+        Assertions.assertFalse(notFound.isPresent());
+
     }
 }

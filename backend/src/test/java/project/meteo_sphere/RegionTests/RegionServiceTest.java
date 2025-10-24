@@ -42,6 +42,21 @@ public class RegionServiceTest {
     }
 
     @Test
+    void testFindRegionByName() throws Exception {
+        Region region = new Region();
+        region.setIdRegion(1);
+        region.setNom("Occitanie");
+
+        Mockito.when(regionRepository.findByNom("Occitanie")).thenReturn(Optional.of(region));
+
+        CompletableFuture<Region> result = regionService.findRegionByName("Occitanie");
+        Assertions.assertEquals("Occitanie", result.get().getNom());
+
+        CompletableFuture<Region> notFound = regionService.findRegionByName("Inexistante");
+        Assertions.assertTrue(notFound.get() == null);
+    }
+
+    @Test
     void testToStringRegion() {
         Region region = new Region();
         region.setIdRegion(1);

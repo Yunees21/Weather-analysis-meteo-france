@@ -38,19 +38,43 @@ public class RegionController {
     @GetMapping("/{id}")
     public CompletableFuture<ResponseEntity<Region>> findByIdRegion(@PathVariable Integer id) {
 
-    CompletableFuture<Region> reg = this.regionService.findByIdRegion(id);
+        CompletableFuture<Region> reg = this.regionService.findByIdRegion(id);
 
-    CompletableFuture<ResponseEntity<Region>> responseFuture = reg.thenApply(region -> {
-        ResponseEntity<Region> response;
-        if (region != null) {
-            response = ResponseEntity.ok(region);
-        } else {
-            response = ResponseEntity.notFound().build();
-        }
-        return response;
-    });
+        CompletableFuture<ResponseEntity<Region>> responseFuture = reg.thenApply(region -> {
+            ResponseEntity<Region> response;
+            if (region != null) {
+                response = ResponseEntity.ok(region);
+            } else {
+                response = ResponseEntity.notFound().build();
+            }
+            return response;
+        });
 
-    return responseFuture;
-}
+        return responseFuture;
+    }
+
+    /**
+     * Gets a region by its name.
+     *
+     * @param name the name of the region
+     * @return ResponseEntity containing the region if found, or 404 if not found
+     */
+    @GetMapping("/name/{name}")
+    public CompletableFuture<ResponseEntity<Region>> findRegionByName(@PathVariable String name) {
+
+        CompletableFuture<Region> reg = this.regionService.findRegionByName(name);
+
+        CompletableFuture<ResponseEntity<Region>> responseFuture = reg.thenApply(region -> {
+            ResponseEntity<Region> response;
+            if (region != null) {
+                response = ResponseEntity.ok(region);
+            } else {
+                response = ResponseEntity.notFound().build();
+            }
+            return response;
+        });
+
+        return responseFuture;
+    }
 
 }

@@ -16,4 +16,12 @@ public interface IRegionService {
      * @return a CompletableFuture containing the Region
      */
     CompletableFuture<Region> findByIdRegion(Integer id);
+
+     /**
+     * Finds a region by name.
+     *
+     * @param name the region name
+     * @return a CompletableFuture containing the Region
+     */
+    CompletableFuture<Region> findRegionByName(String name);
 }
