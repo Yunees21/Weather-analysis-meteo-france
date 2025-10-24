@@ -1,37 +1,29 @@
--- Table REGION
-CREATE TABLE region (
+CREATE TABLE REGION (
     id_region INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nom VARCHAR(255),
     CONSTRAINT region_nom_unique UNIQUE (nom)
 );
 
--- Table DEPARTEMENT
-CREATE TABLE departement (
+CREATE TABLE DEPARTEMENT (
     id_departement INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nom VARCHAR(255),
     id_region INTEGER NOT NULL,
     CONSTRAINT departement_nom_unique UNIQUE (nom),
-    CONSTRAINT fk_region FOREIGN KEY (id_region)
-        REFERENCES region(id_region)
-        ON DELETE CASCADE
+    CONSTRAINT fk_region FOREIGN KEY (id_region) REFERENCES REGION(id_region) ON DELETE CASCADE
 );
 
-
-CREATE TABLE station (
-    id_station INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,    
+CREATE TABLE STATION (
+    id_station INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     num_poste VARCHAR(8),
     nom VARCHAR(255),
-    latitude NUMERIC(9,6),
-    longitude NUMERIC(9,6),
+    latitude NUMERIC(9, 6),
+    longitude NUMERIC(9, 6),
     geom GEOMETRY(POINT, 4326),
     altitude INTEGER,
     id_departement INTEGER NOT NULL,
     CONSTRAINT num_poste_unique UNIQUE (num_poste),
-    CONSTRAINT fk_departement FOREIGN KEY (id_departement)
-        REFERENCES departement(id_departement)
-        ON DELETE CASCADE
+    CONSTRAINT fk_departement FOREIGN KEY (id_departement) REFERENCES DEPARTEMENT(id_departement) ON DELETE CASCADE
 );
-
 
 CREATE TABLE PERIODE (
     id_periode INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -39,7 +31,7 @@ CREATE TABLE PERIODE (
     date_fin DATE
 );
 
-CREATE TABLE observation (
+CREATE TABLE OBSERVATION (
     id_observation INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     tm NUMERIC,
     tx NUMERIC,
@@ -65,14 +57,9 @@ CREATE TABLE observation (
     nbjbrou INTEGER,
     id_station INTEGER NOT NULL,
     id_periode INTEGER,
-    CONSTRAINT fk_station FOREIGN KEY (id_station)
-        REFERENCES station(id_station)
-        ON DELETE CASCADE,
-    CONSTRAINT fk_periode FOREIGN KEY (id_periode)
-        REFERENCES periode(id_periode)
-        ON DELETE CASCADE
+    CONSTRAINT fk_station FOREIGN KEY (id_station) REFERENCES STATION(id_station) ON DELETE CASCADE,
+    CONSTRAINT fk_periode FOREIGN KEY (id_periode) REFERENCES PERIODE(id_periode) ON DELETE CASCADE
 );
-
 
 CREATE TABLE LOG_ETL (
     id_log INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

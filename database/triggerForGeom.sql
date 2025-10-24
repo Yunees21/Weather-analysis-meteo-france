@@ -10,8 +10,6 @@ $$
 LANGUAGE plpgsql;
 
 
-
-
 CREATE TRIGGER trig_geom_station
 BEFORE INSERT OR UPDATE ON station
 FOR EACH ROW
