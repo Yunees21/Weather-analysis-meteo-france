@@ -1,11 +1,59 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+interface Station {
+  name: string;
+  region: string;
+  department: string;
+  temperature: number;
+  humidity: number;
+  wind: number;
+  sunlight: number;
+}
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterModule],
+  imports: [RouterModule, CommonModule, FormsModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent {}
+export class HomeComponent {
+  searchQuery: string = 'Dijon'; 
+  selectedStation: Station | null;
+
+  stations: Station[] = [
+    { name: 'Dijon', region: 'Bourgogne-Franche-Comté', department: 'Dijon', temperature: 18, humidity: 65, wind: 12, sunlight: 70 },
+    { name: 'Lyon', region: 'Auvergne-Rhône-Alpes', department: 'Lyon', temperature: 20, humidity: 60, wind: 10, sunlight: 80 },
+    { name: 'Paris', region: 'Île-de-France', department: 'Paris', temperature: 22, humidity: 55, wind: 8, sunlight: 75 },
+    { name: 'Marseille', region: 'Provence-Alpes-Côte d’Azur', department: 'Marseille', temperature: 25, humidity: 50, wind: 15, sunlight: 90 },
+    { name: 'Bordeaux', region: 'Nouvelle-Aquitaine', department: 'Bordeaux', temperature: 19, humidity: 70, wind: 11, sunlight: 65 },
+    { name: 'Dunkerque', region: 'Hauts-de-France', department: 'Dunkerque', temperature: 16, humidity: 75, wind: 20, sunlight: 50 }
+  ];
+
+  filteredStations: Station[] = [];
+
+  constructor() {
+    
+    this.selectedStation = this.stations.find(s => s.name === 'Dijon') || null;
+  }
+
+  
+  filterStations() {
+    const query = this.searchQuery.trim().toLowerCase();
+    if (!query) {
+      this.filteredStations = [];
+      return;
+    }
+    this.filteredStations = this.stations.filter(s => s.name.toLowerCase().startsWith(query));
+  }
+
+  
+  selectStation(station: Station) {
+    this.selectedStation = station;
+    this.searchQuery = station.name;
+    this.filteredStations = [];
+  }
+}

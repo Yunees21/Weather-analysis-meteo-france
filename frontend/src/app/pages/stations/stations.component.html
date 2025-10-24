@@ -1,0 +1,27 @@
+<div class="station-container">
+  <h1>Stations Météo de France</h1>
+
+  <div class="filters">
+    <select [(ngModel)]="selectedRegion" (change)="filterStations()">
+      <option value="">Toutes les régions</option>
+      <option *ngFor="let region of regions" [value]="region">{{ region }}</option>
+    </select>
+
+    <select [(ngModel)]="selectedDepartment" (change)="filterStations()">
+      <option value="">Tous les départements</option>
+      <option *ngFor="let dept of departments" [value]="dept">{{ dept }}</option>
+    </select>
+
+    <button class="clear-btn" (click)="clearFilters()">Réinitialiser</button>
+  </div>
+
+  <div class="stations-list">
+    <div *ngFor="let station of filteredStations" class="station-card" (click)="selectStation(station)">
+      <h2>{{ station.name }}</h2>
+      <p>Région : {{ station.region }}</p>
+      <p>Département : {{ station.department }}</p>
+      <p>🌡️ Température : {{ station.temperature }}°C</p>
+      <p>💧 Humidité : {{ station.humidity }}%</p>
+    </div>
+  </div>
+</div>

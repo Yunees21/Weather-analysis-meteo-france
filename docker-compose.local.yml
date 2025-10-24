@@ -35,7 +35,9 @@ services:
 
   frontend:
     container_name: Angular
-    image: nginx:alpine
+    build:
+      context: ./frontend
+      dockerfile: DockerFile
     depends_on:
       - backend
     ports:
