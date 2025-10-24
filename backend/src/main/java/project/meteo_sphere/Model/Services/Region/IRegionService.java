@@ -1,10 +1,12 @@
 package project.meteo_sphere.Model.Services.Region;
 
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import project.meteo_sphere.Model.Entities.Region;
-
+import project.meteo_sphere.Repositories.Region.RegionWithDepartmentsDTO;
+import project.meteo_sphere.Model.Entities.Departement;
 /*
  * Service interface for Region entity.
  */
@@ -24,4 +26,13 @@ public interface IRegionService {
      * @return a CompletableFuture containing the Region
      */
     CompletableFuture<Region> findRegionByName(String name);
+
+
+    /**
+     * Gets the list of departements for a given region id.
+     *
+     * @param id the region id
+     * @return a CompletableFuture containing the list of Departement
+     */
+    CompletableFuture<RegionWithDepartmentsDTO> getDepartementsByRegionId(Integer id);
 }

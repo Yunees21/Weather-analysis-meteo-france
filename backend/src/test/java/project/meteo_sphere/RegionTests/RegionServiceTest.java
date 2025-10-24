@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import project.meteo_sphere.Model.Entities.Departement;
 import project.meteo_sphere.Model.Entities.Region;
 import project.meteo_sphere.Model.Services.Region.RegionService;
-import project.meteo_sphere.Repositories.RegionRepository;
+import project.meteo_sphere.Repositories.Region.RegionRepository;
+import project.meteo_sphere.Repositories.Region.RegionWithDepartmentsDTO;
 
 @ExtendWith(MockitoExtension.class)
 public class RegionServiceTest {
@@ -72,5 +74,41 @@ public class RegionServiceTest {
 
         String expected = "Region{id_region=1, nom='Occitanie', departementsCount=1}";
         assertEquals(expected, region.toString());
+    }
+
+    @Test
+    void testFindByIdWithDepartements() throws Exception {
+        Region region = new Region();
+        region.setIdRegion(1);
+        region.setNom("Occitanie");
+
+        Departement dept1 = new Departement();
+        dept1.setNom("Gard");
+        dept1.setRegion(region);
+
+        Departement dept2 = new Departement();
+        dept2.setNom("Héraultfaux");
+        dept2.setRegion(region);
+
+        region.setDepartements(List.of(dept1, dept2));
+
+        //found case
+        Mockito.when(regionRepository.findByIdWithDepartements(1)).thenReturn(Optional.of(region));
+
+        CompletableFuture<RegionWithDepartmentsDTO> resultFuture = regionService.getDepartementsByRegionId(1);
+        RegionWithDepartmentsDTO result = resultFuture.get();
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals("Occitanie", result.getNom());
+        Assertions.assertEquals(2, result.getDepartements().size());
+        Assertions.assertTrue(result.getDepartements().stream().anyMatch(d -> d.getNom().equals("Gard")));
+        Assertions.assertFalse(result.getDepartements().stream().anyMatch(d -> d.getNom().equals("Hérault")));
+
+        //not found case
+        Mockito.when(regionRepository.findByIdWithDepartements(999)).thenReturn(Optional.empty());
+
+        CompletableFuture<RegionWithDepartmentsDTO> notFoundFuture = regionService.getDepartementsByRegionId(999);
+        RegionWithDepartmentsDTO notFound = notFoundFuture.get();
+        Assertions.assertNull(notFound);
     }
 }

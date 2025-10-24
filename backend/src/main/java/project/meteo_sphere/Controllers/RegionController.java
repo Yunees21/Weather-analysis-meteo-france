@@ -8,8 +8,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import project.meteo_sphere.Model.Entities.Departement;
 import project.meteo_sphere.Model.Entities.Region;
 import project.meteo_sphere.Model.Services.Region.IRegionService;
+import project.meteo_sphere.Repositories.Region.RegionWithDepartmentsDTO;
 
 /**
  * REST controller for managing Region entities.
@@ -68,6 +70,29 @@ public class RegionController {
             ResponseEntity<Region> response;
             if (region != null) {
                 response = ResponseEntity.ok(region);
+            } else {
+                response = ResponseEntity.notFound().build();
+            }
+            return response;
+        });
+
+        return responseFuture;
+    }
+
+    /**
+     * Gets the departements of a region by its id.
+     * @param id the id of the region
+     * @return ResponseEntity containing the RegionWithDepartmentsDTO if found, or 404 if not found
+     */
+    @GetMapping("/departements/{id}")
+    public CompletableFuture<ResponseEntity<RegionWithDepartmentsDTO>> getDepartementsByRegion(@PathVariable Integer id) {
+       
+        CompletableFuture<RegionWithDepartmentsDTO> reg = this.regionService.getDepartementsByRegionId(id);
+
+        CompletableFuture<ResponseEntity<RegionWithDepartmentsDTO>> responseFuture = reg.thenApply(regionDTO -> {
+            ResponseEntity<RegionWithDepartmentsDTO> response;
+            if (regionDTO != null) {
+                response = ResponseEntity.ok(regionDTO);
             } else {
                 response = ResponseEntity.notFound().build();
             }
