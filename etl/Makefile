@@ -27,9 +27,9 @@ etl:
 	@echo "Exécution complète de l'ETL."
 	$(MAKE) bdd
 	$(MAKE) manifeste
-	$(MAKE) download N=$(N)
+	$(MAKE) download
 	$(MAKE) clean-parquet
-	$(MAKE) load N=$(N)
+	$(MAKE) load
 	@echo "ETL terminé avec succès !"
 
 clean:
