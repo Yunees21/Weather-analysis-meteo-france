@@ -2,6 +2,11 @@ import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Observation } from '../../models/observation/observation.model';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { Router } from '@angular/router';
+
 
 interface Station {
   name: string;
@@ -16,13 +21,19 @@ interface Station {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterModule, CommonModule, FormsModule],
+  imports: [RouterModule, CommonModule, FormsModule, MatIconModule, MatButtonModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent {
+  
+  menuOpen = false;
   searchQuery: string = 'Dijon'; 
   selectedStation: Station | null;
+  navigateTo(path: string): void {
+    this.router.navigate([path]);
+    this.menuOpen = false;
+  }
 
   stations: Station[] = [
     { name: 'Dijon', region: 'Bourgogne-Franche-Comté', department: 'Dijon', temperature: 18, humidity: 65, wind: 12, sunlight: 70 },
@@ -35,7 +46,7 @@ export class HomeComponent {
 
   filteredStations: Station[] = [];
 
-  constructor() {
+  constructor(private router :Router) {
     
     this.selectedStation = this.stations.find(s => s.name === 'Dijon') || null;
   }

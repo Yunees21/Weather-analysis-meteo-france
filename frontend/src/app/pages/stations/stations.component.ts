@@ -1,56 +1,51 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common'; 
-import { FormsModule } from '@angular/forms';   
-
-interface Station {
-  name: string;
-  region: string;
-  department: string;
-  temperature: number;
-  humidity: number;
-}
+import { Component , OnInit} from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { REGIONS, DEPARTEMENTS, STATIONS } from '../../models/donnee/donnee';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-stations',
   standalone: true,
-  imports: [CommonModule, FormsModule], 
+  imports: [CommonModule,RouterModule], 
   templateUrl: './stations.component.html',
   styleUrls: ['./stations.component.scss']
 })
 export class StationsComponent implements OnInit {
-  regions: string[] = ['Auvergne-Rhône-Alpes', 'Île-de-France', 'Provence-Alpes-Côte d’Azur', 'Nouvelle-Aquitaine'];
-  departments: string[] = ['Dijon', 'Lyon', 'Paris', 'Marseille', 'Bordeaux'];
+  regionName!: string;
+  stationsRegion: any[] = [];
+  departements = DEPARTEMENTS; 
 
-  stations: Station[] = [
-    { name: 'Station Dijon', region: 'Bourgogne-Franche-Comté', department: 'Dijon', temperature: 18, humidity: 65 },
-    { name: 'Station Lyon', region: 'Auvergne-Rhône-Alpes', department: 'Lyon', temperature: 20, humidity: 60 },
-    { name: 'Station Paris', region: 'Île-de-France', department: 'Paris', temperature: 22, humidity: 55 },
-    { name: 'Station Marseille', region: 'Provence-Alpes-Côte d’Azur', department: 'Marseille', temperature: 25, humidity: 50 },
-    { name: 'Station Bordeaux', region: 'Nouvelle-Aquitaine', department: 'Bordeaux', temperature: 19, humidity: 70 }
-  ];
-
-  selectedRegion: string = '';
-  selectedDepartment: string = '';
-  filteredStations: Station[] = [];
-
-  ngOnInit(): void {
-    this.filteredStations = this.stations;
-  }
-
-  filterStations() {
-    this.filteredStations = this.stations.filter(station => {
-      return (!this.selectedRegion || station.region === this.selectedRegion)
-          && (!this.selectedDepartment || station.department === this.selectedDepartment);
+  constructor(private route: ActivatedRoute) {
+    this.route.params.subscribe(params => {
+      this.regionName = params['regionName'];
+      this.loadStations();
     });
   }
 
-  clearFilters() {
-    this.selectedRegion = '';
-    this.selectedDepartment = '';
-    this.filterStations();
+  ngOnInit(): void {}
+
+  private loadStations(): void {
+    const region = REGIONS.find(r => r.nom === this.regionName);
+    if (!region) return;
+
+    const deps = this.departements.filter(d => d.id_region === region.id_region);
+    this.stationsRegion = STATIONS.filter(s =>
+      deps.some(d => d.id_departement === s.id_departement)
+    );
   }
 
-  selectStation(station: Station) {
-    alert(`Station sélectionnée : ${station.name}\nTempérature : ${station.temperature}°C\nHumidité : ${station.humidity}%`);
+  getDepartementName(id_departement: number): string {
+    const dep = this.departements.find(d => d.id_departement === id_departement);
+    return dep ? dep.nom : 'Département inconnu';
+  }
+
+  // Données visuelles aléatoires pour la présentation
+  getRandomTemp(): number {
+    return Math.round(Math.random() * (38 - 18) + 18);
+  }
+
+  getRandomHumidity(): number {
+    return Math.round(Math.random() * (95 - 40) + 40);
   }
 }

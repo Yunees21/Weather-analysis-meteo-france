@@ -34,4 +34,25 @@
       <div class="metric">☀️ Ensoleillement : {{ selectedStation.sunlight }}%</div>
     </div>
   </section>
+
+  <section class="cta">
+    <div class="cta-card">
+      <h2>Prêt à découvrir votre météo ?</h2>
+      <p>
+        Explorez nos stations météo et accédez aux prévisions détaillées pour votre région.
+      </p>
+      <div class="cta-buttons">
+        <button class="btn-primary" mat-button (click)="navigateTo('/liststations')">
+      <mat-icon>list</mat-icon>
+      Voir les stations
+    </button>
+    
+    <button class="btn-outline" mat-button (click)="navigateTo('/map')">
+      <mat-icon>map</mat-icon>
+      Consulter la carte
+    </button>
+        
+      </div>
+    </div>
+  </section>
 </main>

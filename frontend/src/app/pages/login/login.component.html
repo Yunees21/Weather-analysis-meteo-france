@@ -1,36 +1,25 @@
-<div class="login-container">
-  <h1>Connexion MeteoSphere</h1>
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Connexion</h2>
 
- 
-  <div *ngIf="userExists === null">
-    <input type="email" placeholder="Email" [(ngModel)]="email" />
-    <input type="password" placeholder="Mot de passe" [(ngModel)]="motDePasse" />
-    <button (click)="verifierUser()">Se connecter</button>
-    <p *ngIf="erreur" class="erreur">{{ erreur }}</p>
-  </div>
+    <form>
+      <div class="form-group">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" placeholder="Votre e-mail" required />
+      </div>
 
-  
-  <div *ngIf="userExists === true && currentUser">
-    <h2>Bienvenue {{ currentUser.prenom }} {{ currentUser.nom }}</h2>
-    <p>Email : {{ currentUser.email }}</p>
-    <div *ngIf="stationTrouvee" class="station-info">
-      <h3>Station proche : {{ stationTrouvee.nom }}</h3>
-      <p>🌡️ Température : {{ stationTrouvee.temperature }}°C</p>
-      <p>💧 Humidité : {{ stationTrouvee.humidite }}%</p>
-      <p>🌬️ Vent : {{ stationTrouvee.vent }} km/h</p>
-      <p>☀️ Ensoleillement : {{ stationTrouvee.ensoleillement }}%</p>
-    </div>
-  </div>
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" placeholder="Votre mot de passe" required />
+      </div>
 
-  
-  <div *ngIf="userExists === false">
-    <h2>Créer un compte</h2>
-    <input type="text" placeholder="Nom" [(ngModel)]="nouveauUser.nom" />
-    <input type="text" placeholder="Prénom" [(ngModel)]="nouveauUser.prenom" />
-    <input type="password" placeholder="Mot de passe" [(ngModel)]="nouveauUser.motDePasse" />
-    <input type="text" placeholder="Téléphone" [(ngModel)]="nouveauUser.telephone" />
-    <input type="text" placeholder="Adresse" [(ngModel)]="nouveauUser.adresse" />
-    <input type="text" placeholder="Commune" [(ngModel)]="nouveauUser.commune" />
-    <button (click)="creerUser()">Créer le compte</button>
+      <button type="submit" class="btn-primary">Se connecter</button>
+
+      
+      <p class="link">
+  Pas encore inscrit ? 
+  <button type="button" class="link-button" (click)="goToLogin()">Créer un compte</button>
+</p>
+    </form>
   </div>
 </div>
