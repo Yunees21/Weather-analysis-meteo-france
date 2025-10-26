@@ -17,7 +17,7 @@ public class Periode {
     @Id
     @Column(name = "id_periode")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id_periode;
+    private Integer idPeriode;
 
     @Column(name = "date_debut")
     private LocalDate date_debut;
@@ -41,16 +41,16 @@ public class Periode {
      * @return the period's id
      */
     public Integer getIdPeriode() {
-        return id_periode;
+        return idPeriode;
     }
 
     /**
      * Sets the unique id of the period.
      *
-     * @param id_periode the period's id
+     * @param idPeriode the period's id
      */
-    public void setIdPeriode(Integer id_periode) {
-        this.id_periode = id_periode;
+    public void setIdPeriode(Integer idPeriode) {
+        this.idPeriode = idPeriode;
     }
 
     /**

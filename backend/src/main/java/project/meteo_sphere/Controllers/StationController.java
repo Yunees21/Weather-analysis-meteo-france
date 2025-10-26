@@ -20,6 +20,11 @@ public class StationController {
     private IStationService service;
 
 
+    /**
+     * Gets a station by its ID.
+     * @param id the ID of the station
+     * @return ResponseEntity containing the station if found, or 404 if not found
+     */
     @GetMapping("/{id}")
     public CompletableFuture<ResponseEntity<Station>> findByStationId(@PathVariable Integer id) {
         CompletableFuture<Station> stationFuture = this.service.findByStationId(id);
@@ -33,6 +38,10 @@ public class StationController {
         });
     }
 
+    /**
+     * Gets all stations.
+     * @return ResponseEntity containing the list of all stations
+     */
     @GetMapping
     public CompletableFuture<ResponseEntity<Iterable<Station>>> findAll() {
         CompletableFuture<List<Station>> stationsFuture = this.service.findAllStations();
