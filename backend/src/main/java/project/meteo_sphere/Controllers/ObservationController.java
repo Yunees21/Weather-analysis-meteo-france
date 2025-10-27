@@ -5,6 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import project.meteo_sphere.Model.Entities.Observation;
 import project.meteo_sphere.Model.Services.ObservationService;
+import project.meteo_sphere.dto.StatResult;
+import org.springframework.http.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -144,5 +146,89 @@ public class ObservationController {
             return ResponseEntity.status(500).body("Erreur interne du serveur : " + e.getMessage());
         }
     }
+
+
+    
+    @GetMapping("/stats/departement/coldest")
+public ResponseEntity<?> coldestDepartement(@RequestParam Integer idPeriode) {
+    return observationService.findColdestDepartement(idPeriode)
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(HttpStatus.NO_CONTENT).build());
+}
+
+@GetMapping("/stats/departement/hottest")
+public ResponseEntity<?> hottestDepartement(@RequestParam Integer idPeriode) {
+    return observationService.findHottestDepartement(idPeriode)
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(HttpStatus.NO_CONTENT).build());
+}
+
+@GetMapping("/stats/region/coldest")
+public ResponseEntity<?> coldestRegion(@RequestParam Integer idPeriode) {
+    return observationService.findColdestRegion(idPeriode)
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(HttpStatus.NO_CONTENT).build());
+}
+
+@GetMapping("/stats/region/hottest")
+public ResponseEntity<?> hottestRegion(@RequestParam Integer idPeriode) {
+    return observationService.findHottestRegion(idPeriode)
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(HttpStatus.NO_CONTENT).build());
+}
+
+@GetMapping("/stats/station/moyenne-tm")
+public ResponseEntity<?> moyenneTmStation(
+        @RequestParam Integer idStation, @RequestParam Integer idPeriode) {
+    return observationService.moyenneTmStationSurPeriode(idStation, idPeriode)
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(HttpStatus.NO_CONTENT).build());
+}
+
+@GetMapping("/stats/station/max-tx")
+public ResponseEntity<?> maxTxStation(
+        @RequestParam Integer idStation, @RequestParam Integer idPeriode) {
+    return observationService.maxTxStationSurPeriode(idStation, idPeriode)
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(HttpStatus.NO_CONTENT).build());
+}
+
+@GetMapping("/stats/station/min-tn")
+public ResponseEntity<?> minTnStation(
+        @RequestParam Integer idStation, @RequestParam Integer idPeriode) {
+    return observationService.minTnStationSurPeriode(idStation, idPeriode)
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(HttpStatus.NO_CONTENT).build());
+}
+
+@GetMapping("/stats/station/total-rr")
+public ResponseEntity<?> totalRrStation(
+        @RequestParam Integer idStation, @RequestParam Integer idPeriode) {
+    return observationService.totalPluieRrStationSurPeriode(idStation, idPeriode)
+            .<ResponseEntity<?>>map(ResponseEntity::ok)
+            .orElseGet(() -> ResponseEntity.status(HttpStatus.NO_CONTENT).build());
+}
+
+@GetMapping("/stats/region/canicule")
+public ResponseEntity<List<StatResult>> caniculeParRegion(@RequestParam Integer idPeriode) {
+    return ResponseEntity.ok(observationService.nbJoursCaniculeParRegion(idPeriode));
+}
+
+@GetMapping("/stats/departement/canicule")
+public ResponseEntity<List<StatResult>> caniculeParDepartement(@RequestParam Integer idPeriode) {
+    return ResponseEntity.ok(observationService.nbJoursCaniculeParDepartement(idPeriode));
+}
+
+@GetMapping("/stats/region/gel")
+public ResponseEntity<List<StatResult>> gelParRegion(@RequestParam Integer idPeriode) {
+    return ResponseEntity.ok(observationService.nbJoursGelParRegion(idPeriode));
+}
+
+@GetMapping("/stats/departement/gel")
+public ResponseEntity<List<StatResult>> gelParDepartement(@RequestParam Integer idPeriode) {
+    return ResponseEntity.ok(observationService.nbJoursGelParDepartement(idPeriode));
+}
+
+
 
 }
