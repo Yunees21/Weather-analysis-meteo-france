@@ -259,13 +259,13 @@ public class ObservationService {
             .collect(Collectors.toList());
     }
 
-    // ====== Utilitaires ======
+    
     private Double round2(Double v) {
         if (v == null) return null;
         return Math.round(v * 100.0) / 100.0;
     }
 
-    // ---- Helpers robustes pour extraire des valeurs numériques depuis Observation ----
+    
     private Double numberSmart(Object bean, String... exactCandidateGetters) {
         for (String g : exactCandidateGetters) {
             try {
@@ -277,7 +277,7 @@ public class ObservationService {
         return null;
     }
 
-    // cherche n'importe quel getter numérique dont le nom contient un mot-clé (insensible à la casse)
+    
     private Double numberByKeywords(Object bean, String... keywords) {
         Method[] methods = bean.getClass().getMethods();
         for (Method m : methods) {
@@ -309,7 +309,7 @@ public class ObservationService {
         return null;
     }
 
-    // ---- “Alias” lisibles pour nos métriques (essayes exacts puis heuristiques) ----
+    
     private Double tm(Observation o) {
         Double v = numberSmart(o, "getTm", "getTemperatureMoyenne", "getTempMoyenne", "getTmoy");
         return (v != null) ? v : numberByKeywords(o, "tm", "tempmoy", "temperaturemoyenne", "moyenne", "avg");
@@ -339,14 +339,6 @@ public class ObservationService {
         Double v = numberSmart(o, "getNbjgelee", "getNbJoursGelee", "getNbJoursGel");
         return (v != null) ? v : numberByKeywords(o, "nbjgelee", "gelee", "gel", "joursgel");
     }
-
-
-
-
-
-
-
-
 
 
 }
