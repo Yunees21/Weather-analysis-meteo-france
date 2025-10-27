@@ -5,6 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import project.meteo_sphere.Model.Entities.Observation;
 import project.meteo_sphere.Model.Services.ObservationService;
+import project.meteo_sphere.dto.StatResult;
+import org.springframework.http.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -144,5 +146,27 @@ public class ObservationController {
             return ResponseEntity.status(500).body("Erreur interne du serveur : " + e.getMessage());
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }

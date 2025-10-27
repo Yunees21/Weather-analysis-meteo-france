@@ -3,6 +3,7 @@ package project.meteo_sphere.Repositories;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.EntityGraph;
 
 import io.lettuce.core.dynamic.annotation.Param;
 import project.meteo_sphere.Model.Entities.Observation;
@@ -35,6 +36,21 @@ public interface ObservationRepository extends JpaRepository<Observation, Intege
      * Trouver une observation par station et par periode.
      */
     Optional<Observation> findByPeriode_IdPeriodeAndStation_IdStation(Integer idPeriode, Integer idStation);
+
+
+    
+
+    
+    @EntityGraph(attributePaths = {
+        "station",
+        "station.departement",
+        "station.departement.region",
+        "periode"
+    })
+    List<Observation> findAllByPeriode_IdPeriode(Integer idPeriode);
+
+    
+    List<Observation> findAllByStation_IdStationAndPeriode_IdPeriode(Integer idStation, Integer idPeriode);
 
 
 
