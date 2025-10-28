@@ -4,6 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import java.util.List;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -146,6 +147,27 @@ public class RegionController {
         });
 
         return responseFuture;
+    }
+
+
+    /**
+     * Deletes a region by its id.
+     * 
+     * @param id the id of the region to delete
+     * @return ResponseEntity indicating the result of the deletion
+     */
+    @DeleteMapping("/{id}")
+    public CompletableFuture<ResponseEntity<?>> deleteRegion(@PathVariable Integer id) {
+        try {
+            CompletableFuture<Boolean> deleteFuture = this.regionService.deleteRegion(id);
+
+            CompletableFuture<ResponseEntity<?>> responseFuture = deleteFuture.thenApply(deleted -> {
+                return ResponseEntity.ok().build();
+            });
+            return responseFuture;
+        } catch (IllegalArgumentException e) {
+            return CompletableFuture.completedFuture(ResponseEntity.badRequest().body(e.getMessage()));
+        }
     }
 
 }

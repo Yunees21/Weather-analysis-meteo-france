@@ -51,4 +51,15 @@ public interface IRegionService {
      * @throws IllegalArgumentException if the region name is null or empty
      */
     CompletableFuture<Region> createRegion(Region region);
+
+
+    /**
+     * Deletes a region by id.
+     * 
+     * @param id the id of the region to delete
+     * @return a CompletableFuture containing true if the region was deleted, false otherwise
+     * 
+     * @throws IllegalArgumentException if the region with the given id does not exist
+     */
+    CompletableFuture<Boolean> deleteRegion(Integer id);
 }

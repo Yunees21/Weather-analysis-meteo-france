@@ -116,4 +116,16 @@ class RegionRepositoryTest {
         Assertions.assertTrue(found.isPresent());
         Assertions.assertEquals("Occitanie", found.get().getNom());
     }
+
+    @Test
+    void testDeleteRegion() {
+        Region region = new Region();
+        region.setNom("Occitanie");
+        entityManager.persistAndFlush(region);
+
+        regionRepository.delete(region);
+
+        Optional<Region> found = regionRepository.findById(region.getIdRegion());
+        Assertions.assertFalse(found.isPresent());
+    }   
 }

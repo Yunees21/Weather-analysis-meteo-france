@@ -172,4 +172,26 @@ public class RegionServiceTest {
             emptyNameResultFuture.get();
         });
     }
+
+    @Test
+    void testDeleteRegion() throws Exception {
+        Mockito.when(regionRepository.existsById(1)).thenReturn(true);
+        /*
+         * ça retourne true quand on lui demande si un id de 1 existe ds la bd
+         */
+        
+        Mockito.doNothing().when(regionRepository).deleteById(1);
+
+        CompletableFuture<Boolean> resultFuture = regionService.deleteRegion(1);
+        Boolean result = resultFuture.get();
+
+        Assertions.assertTrue(result);
+
+        Mockito.when(regionRepository.existsById(1)).thenReturn(false);
+
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            CompletableFuture<Boolean> invalidResultFuture = regionService.deleteRegion(1);
+            invalidResultFuture.get();
+        });
+    }
 }

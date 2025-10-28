@@ -64,4 +64,14 @@ public class RegionService implements IRegionService {
         Region savedRegion = regionRepository.save(region);
         return CompletableFuture.completedFuture(savedRegion);
     }
+
+    @Override
+    public CompletableFuture<Boolean> deleteRegion(Integer id) {
+        if(regionRepository.existsById(id)) {
+            regionRepository.deleteById(id);
+            return CompletableFuture.completedFuture(true);
+        } else {
+           throw new IllegalArgumentException("Region with id " + id + " does not exist");
+        }
+    }
 }
