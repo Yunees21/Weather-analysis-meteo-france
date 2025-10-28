@@ -53,4 +53,15 @@ public class RegionService implements IRegionService {
     public CompletableFuture<List<Region>> getAllRegion() {
         return CompletableFuture.supplyAsync(() -> regionRepository.findAll());
     }
+
+    @Override
+    public CompletableFuture<Region> createRegion(Region region) {
+
+        if(region.getNom() == null || region.getNom().isEmpty()) {
+            throw new IllegalArgumentException("Region name cannot be null or empty");
+        }
+
+        Region savedRegion = regionRepository.save(region);
+        return CompletableFuture.completedFuture(savedRegion);
+    }
 }

@@ -13,6 +13,9 @@ import project.meteo_sphere.Model.Entities.Departement;
 import project.meteo_sphere.Model.Entities.Region;
 import project.meteo_sphere.Model.Services.Region.IRegionService;
 import project.meteo_sphere.Repositories.Region.RegionWithDepartmentsDTO;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 /**
  * REST controller for managing Region entities.
@@ -97,6 +100,30 @@ public class RegionController {
 
         return responseFuture;
     }
+
+    /**
+     * Creates a new region.
+     * 
+     * @param region the region to create
+     * @return ResponseEntity containing the created region
+     * 
+     * @throws IllegalArgumentException if the region name is null or empty
+     */
+    @PostMapping
+    public CompletableFuture<ResponseEntity<?>> createRegion(@RequestBody Region region) {
+        try{
+            CompletableFuture<Region> createdRegionFuture = this.regionService.createRegion(region);
+
+            CompletableFuture<ResponseEntity<?>> responseFuture = createdRegionFuture.thenApply(createdRegion -> {
+                return ResponseEntity.ok(createdRegion);
+            });
+
+            return responseFuture;
+        } catch (IllegalArgumentException e) {
+            return CompletableFuture.completedFuture(ResponseEntity.badRequest().body(e.getMessage()));
+        }
+    }
+    
 
     /**
      * Gets the departements of a region by its id.

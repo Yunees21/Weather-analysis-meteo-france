@@ -103,4 +103,17 @@ class RegionRepositoryTest {
         Assertions.assertTrue(regions.stream().anyMatch(r -> r.getNom().equals("Occitanie")));
         Assertions.assertTrue(regions.stream().anyMatch(r -> r.getNom().equals("Île-de-France")));
     }
+
+    @Test
+    void testCreateRegion() {
+        Region region = new Region();
+        region.setNom("Occitanie");
+
+        Region savedRegion = regionRepository.save(region);
+        Assertions.assertNotNull(savedRegion.getIdRegion());
+
+        Optional<Region> found = regionRepository.findById(savedRegion.getIdRegion());
+        Assertions.assertTrue(found.isPresent());
+        Assertions.assertEquals("Occitanie", found.get().getNom());
+    }
 }

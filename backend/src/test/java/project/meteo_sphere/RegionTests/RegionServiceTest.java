@@ -135,4 +135,41 @@ public class RegionServiceTest {
         Assertions.assertTrue(result.stream().anyMatch(r -> r.getNom().equals("Occitanie")));
         Assertions.assertTrue(result.stream().anyMatch(r -> r.getNom().equals("Île-de-France")));
     }
+
+    @Test
+    void testCreateRegion() throws Exception {
+        Region region = new Region();
+        region.setNom("Bourgogne-Franche-Comté");
+
+        Mockito.when(regionRepository.save(region)).thenAnswer(invocation -> {
+            Region r = invocation.getArgument(0);
+            r.setIdRegion(1);
+            return r;
+        });
+
+        CompletableFuture<Region> resultFuture = regionService.createRegion(region);
+        Region result = resultFuture.get();
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(1, result.getIdRegion());
+        Assertions.assertEquals("Bourgogne-Franche-Comté", result.getNom());
+
+        //name is null
+        Region invalidRegion = new Region();
+        invalidRegion.setNom(null);
+
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            CompletableFuture<Region> invalidResultFuture = regionService.createRegion(invalidRegion);
+            invalidResultFuture.get();
+        });
+
+        //name is empty
+        Region emptyNameRegion = new Region();
+        emptyNameRegion.setNom("");
+
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            CompletableFuture<Region> emptyNameResultFuture = regionService.createRegion(emptyNameRegion);
+            emptyNameResultFuture.get();
+        });
+    }
 }

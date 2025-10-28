@@ -42,4 +42,13 @@ public interface IRegionService {
      * @return a CompletableFuture containing the list of Departement
      */
     CompletableFuture<RegionWithDepartmentsDTO> getDepartementsByRegionId(Integer id);
+
+    /**
+     * Creates a new region.
+     * @param region the region to create
+     * @return a CompletableFuture containing the created Region
+     * 
+     * @throws IllegalArgumentException if the region name is null or empty
+     */
+    CompletableFuture<Region> createRegion(Region region);
 }
