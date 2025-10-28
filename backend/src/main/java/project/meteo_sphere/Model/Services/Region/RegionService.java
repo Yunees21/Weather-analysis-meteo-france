@@ -48,4 +48,9 @@ public class RegionService implements IRegionService {
                 .map(region -> new RegionWithDepartmentsDTO(region.getIdRegion(),region.getNom(),region.getDepartements()))
                 .orElse(null));
     }
+
+    @Override
+    public CompletableFuture<List<Region>> getAllRegion() {
+        return CompletableFuture.supplyAsync(() -> regionRepository.findAll());
+    }
 }

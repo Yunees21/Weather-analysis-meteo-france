@@ -86,4 +86,21 @@ class RegionRepositoryTest {
         Optional<Region> notFound = regionRepository.findByIdWithDepartements(999);
         Assertions.assertFalse(notFound.isPresent());
     }
+
+
+    @Test
+    void testFindAll() {
+        Region region1 = new Region();
+        region1.setNom("Occitanie");
+        entityManager.persistAndFlush(region1);
+
+        Region region2 = new Region();
+        region2.setNom("Île-de-France");
+        entityManager.persistAndFlush(region2);
+
+        List<Region> regions = regionRepository.findAll();
+        Assertions.assertEquals(2, regions.size());
+        Assertions.assertTrue(regions.stream().anyMatch(r -> r.getNom().equals("Occitanie")));
+        Assertions.assertTrue(regions.stream().anyMatch(r -> r.getNom().equals("Île-de-France")));
+    }
 }

@@ -2,6 +2,7 @@ package project.meteo_sphere.Controllers;
 
 import java.util.concurrent.CompletableFuture;
 
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -46,6 +47,24 @@ public class RegionController {
             ResponseEntity<Region> response;
             if (region != null) {
                 response = ResponseEntity.ok(region);
+            } else {
+                response = ResponseEntity.notFound().build();
+            }
+            return response;
+        });
+
+        return responseFuture;
+    }
+
+    @GetMapping
+    public CompletableFuture<ResponseEntity<List<Region>>> getAllRegions() {
+
+        CompletableFuture<List<Region>> regions = this.regionService.getAllRegion();
+
+        CompletableFuture<ResponseEntity<List<Region>>> responseFuture = regions.thenApply(regionList -> {
+            ResponseEntity<List<Region>> response;
+            if (regionList != null && !regionList.isEmpty()) {
+                response = ResponseEntity.ok(regionList);
             } else {
                 response = ResponseEntity.notFound().build();
             }

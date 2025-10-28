@@ -29,6 +29,13 @@ public interface IRegionService {
 
 
     /**
+     * Gets the list of regions.
+     *
+     * @return a CompletableFuture containing the list of regions
+     */
+    CompletableFuture<List<Region>> getAllRegion();
+
+    /**
      * Gets the list of departements for a given region id.
      *
      * @param id the region id

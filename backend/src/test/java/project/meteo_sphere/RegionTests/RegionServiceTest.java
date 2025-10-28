@@ -111,4 +111,28 @@ public class RegionServiceTest {
         RegionWithDepartmentsDTO notFound = notFoundFuture.get();
         Assertions.assertNull(notFound);
     }
+
+
+    @Test
+    void testGetAllRegion() throws Exception {
+        Region region1 = new Region();
+        region1.setIdRegion(1);
+        region1.setNom("Occitanie");
+
+        Region region2 = new Region();
+        region2.setIdRegion(2);
+        region2.setNom("Île-de-France");
+
+        List<Region> regions = List.of(region1, region2);
+
+        Mockito.when(regionRepository.findAll()).thenReturn(regions);
+
+        CompletableFuture<List<Region>> resultFuture = regionService.getAllRegion();
+        List<Region> result = resultFuture.get();
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(2, result.size());
+        Assertions.assertTrue(result.stream().anyMatch(r -> r.getNom().equals("Occitanie")));
+        Assertions.assertTrue(result.stream().anyMatch(r -> r.getNom().equals("Île-de-France")));
+    }
 }
