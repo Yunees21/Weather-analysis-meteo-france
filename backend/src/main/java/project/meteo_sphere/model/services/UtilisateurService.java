@@ -3,8 +3,10 @@ package project.meteo_sphere.model.services;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import lombok.RequiredArgsConstructor;
 import project.meteo_sphere.model.entities.Utilisateur;
 import project.meteo_sphere.repositories.UtilisateurRepository;
 
@@ -14,17 +16,20 @@ import project.meteo_sphere.repositories.UtilisateurRepository;
  * Sert d’intermédiaire entre le contrôleur et le repository.
  */
 @Service
+@RequiredArgsConstructor
 public class UtilisateurService {
 
     @Autowired
     private UtilisateurRepository utilisateurRepository;
 
+    private final PasswordEncoder passwordEncoder;
 
     // Ajoute un nouvel utilisateur après vérification du mail
     public Utilisateur addUtilisateur(Utilisateur utilisateur) {
         if (utilisateurRepository.existsByMail(utilisateur.getMail())) {
             throw new IllegalArgumentException("Ce mail est déjà utilisé !");
         }
+        utilisateur.setMotDePasse(passwordEncoder.encode(utilisateur.getMotDePasse()));
         return utilisateurRepository.save(utilisateur);
     }
 
