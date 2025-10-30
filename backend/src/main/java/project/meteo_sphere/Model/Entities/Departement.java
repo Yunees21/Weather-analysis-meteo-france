@@ -5,11 +5,19 @@ import jakarta.persistence.*;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * Represents a department within a region.
  */
 @Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 @Table(name = "DEPARTEMENT")
 public class Departement {
 
@@ -28,81 +36,4 @@ public class Departement {
     @OneToMany(mappedBy = "departement", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Station> stations;
-
-    /**
-     * Default constructor.
-     */
-    public Departement() {}
-
-    /**
-     * Gets the unique id of the department.
-     *
-     * @return department id
-     */
-    public Integer getIdDepartement() {
-        return idDepartement;
-    }
-
-    /**
-     * Sets the unique id of the department.
-     *
-     * @param idDepartement department id
-     */
-    public void setIdDepartement(Integer idDepartement) {
-        this.idDepartement = idDepartement;
-    }
-
-    /**
-     * Gets the name of the department.
-     *
-     * @return department name
-     */
-    public String getNom() {
-        return nom;
-    }
-
-    /**
-     * Sets the name of the department.
-     *
-     * @param nom department name
-     */
-    public void setNom(String nom) {
-        this.nom = nom;
-    }
-
-    /**
-     * Gets the region to which this department belongs.
-     *
-     * @return associated region
-     */
-    public Region getRegion() {
-        return region;
-    }
-
-    /**
-     * Sets the region to which this department belongs.
-     *
-     * @param region associated region
-     */
-    public void setRegion(Region region) {
-        this.region = region;
-    }
-
-    /**
-     * Gets the list of stations in this department.
-     *
-     * @return list of stations
-     */
-    public List<Station> getStations() {
-        return stations;
-    }
-
-    /**
-     * Sets the list of stations in this department.
-     *
-     * @param stations list of stations
-     */
-    public void setStations(List<Station> stations) {
-        this.stations = stations;
-    }
 }

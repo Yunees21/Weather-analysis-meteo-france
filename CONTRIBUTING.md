@@ -51,7 +51,7 @@ Le code Python suit la [PEP 8](https://pep8.org/) avec des noms en **français**
 ### Fichiers et modules
 
 - Utiliser des minuscules avec des underscores (`snake_case`)
-- Noms descriptifs et en français
+- Noms descriptifs et en français quand c'est en rapport avec les données sinon anglais
 
 
 ### Variables et fonctions
@@ -69,7 +69,7 @@ Le code Python suit la [PEP 8](https://pep8.org/) avec des noms en **français**
 ### Constantes
 
 - Utiliser des MAJUSCULES avec underscores
-- Noms en français
+- Noms en français 
 
 
 ### Exemple complet Python
