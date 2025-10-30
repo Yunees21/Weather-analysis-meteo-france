@@ -9,6 +9,7 @@ Pipeline d'**Extraction**, **Transformation** et **Chargement** (ETL) des donné
 ### Prérequis
 - Docker
 - Docker Compose
+- Poetry
 
 ### Installation
 ```bash
