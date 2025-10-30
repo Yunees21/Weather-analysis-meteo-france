@@ -1,0 +1,37 @@
+<div class="station-detail-container">
+  <div class="station-header">
+    <h2>
+    <p>{{ departementName }} / {{ regionName }}</p>
+    </h2>
+  </div>
+
+  <div class="metrics-section">
+    <h3>Météo générale</h3>
+    <div class="metrics-grid">
+      <div class="metric-box" *ngFor="let m of generalMetrics">
+        <p class="metric-label">{{ m.label }}</p>
+        <p class="metric-value" [ngClass]="m.colorClass">{{ m.value }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="events-section">
+    <h3>Événements et précipitations</h3>
+    <div class="metrics-grid">
+      <div class="metric-box" *ngFor="let e of eventMetrics">
+        <p class="metric-label">{{ e.label }}</p>
+        <p class="metric-value">{{ e.value }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="energy-section">
+    <h3>Énergie et rayonnement</h3>
+    <div class="metrics-grid">
+      <div class="metric-box" *ngFor="let en of energyMetrics">
+        <p class="metric-label">{{ en.label }}</p>
+        <p class="metric-value">{{ en.value }}</p>
+      </div>
+    </div>
+  </div>
+</div>

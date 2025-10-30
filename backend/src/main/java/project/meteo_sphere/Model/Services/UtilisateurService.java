@@ -8,12 +8,19 @@ import org.springframework.stereotype.Service;
 import project.meteo_sphere.Model.Entities.Utilisateur;
 import project.meteo_sphere.Repositories.UtilisateurRepository;
 
+
+/**
+ * Service contenant la logique métier liée aux utilisateurs.
+ * Sert d’intermédiaire entre le contrôleur et le repository.
+ */
 @Service
 public class UtilisateurService {
 
     @Autowired
     private UtilisateurRepository utilisateurRepository;
 
+
+    // Ajoute un nouvel utilisateur après vérification du mail
     public Utilisateur addUtilisateur(Utilisateur utilisateur) {
         if (utilisateurRepository.existsByMail(utilisateur.getMail())) {
             throw new IllegalArgumentException("Ce mail est déjà utilisé !");
@@ -21,20 +28,28 @@ public class UtilisateurService {
         return utilisateurRepository.save(utilisateur);
     }
 
+
+    // Retourne tous les utilisateurs
     public List<Utilisateur> getAllUtilisateurs() {
         return utilisateurRepository.findAll();
     }
 
+
+    // Récupère un utilisateur par son ID
     public Utilisateur getUtilisateurById(Integer id) {
         return utilisateurRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Utilisateur non trouvé avec ID : " + id));
     }
 
+
+    // Récupère un utilisateur par son mail
     public Utilisateur getUtilisateurByMail(String mail) {
         return utilisateurRepository.findByMail(mail)
                 .orElseThrow(() -> new IllegalArgumentException("Utilisateur non trouvé avec le mail : " + mail));
     }
 
+
+    // Met à jour les infos d’un utilisateur existant
     public Utilisateur updateUtilisateur(Integer id, Utilisateur utilisateur) {
         Utilisateur existing = utilisateurRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable"));
@@ -46,6 +61,8 @@ public class UtilisateurService {
         return utilisateurRepository.save(existing);
     }
 
+
+    // Supprime un utilisateur par son ID
     public void deleteUtilisateur(Integer id) {
         if (!utilisateurRepository.existsById(id)) {
             throw new IllegalArgumentException("Utilisateur non trouvé avec ID : " + id);

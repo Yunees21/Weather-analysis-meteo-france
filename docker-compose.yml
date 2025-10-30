@@ -1,4 +1,6 @@
+
 services:
+
   postgres:
     image: postgis/postgis:15-3.3
     container_name: Postgres
@@ -38,6 +40,10 @@ services:
       SPRING_DATASOURCE_PASSWORD: meteosphere2
       SPRING_REDIS_HOST: redis
       SPRING_REDIS_PORT: 6379
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,mappings"
+      MANAGEMENT_ENDPOINT_HEALTH_SHOW-DETAILS: "always"
+
+      
     ports:
       - "8080:8080"
     networks:
@@ -56,22 +62,19 @@ services:
 
   etl:
     container_name: ETL
-    build:
-      context: ./etl
-      dockerfile: DockerFile
+    image: python:3.11-slim
     depends_on:
       - postgres
     environment:
       DATABASE_URL: postgresql://admin:meteosphere2@postgres:5432/meteo-sphere
     volumes:
       - ./etl:/app
-    working_dir: /app
-    command: tail -f /dev/null
+    working_dir:  /app
+    command:  tail -f /dev/null
     ports:
       - "5000:5000"
     networks:
       - backend
-
 
   prometheus:
     container_name: Prometheus
@@ -83,36 +86,9 @@ services:
     networks:
       - backend
 
-  PostGresGUI:
-    image: dbeaver/cloudbeaver:latest
-    container_name: PostgreSQLGUI
-    restart: always
-    ports:
-      - "6868:8978"
-    volumes:
-      - cloudbeaver-data:/opt/cloudbeaver/workspace
-    environment:
-      - CB_SERVER_NAME=CloudBeaver
-      - CB_ADMIN_NAME=admin
-      - CB_ADMIN_PASSWORD=Admin1234
-
-
-  RedisGUI:
-    image: rediscommander/redis-commander:latest
-    container_name: RedisGUI
-    restart: always
-    ports:
-      - "5540:8081"
-    environment:
-      - REDIS_HOSTS=local:redis:6379
-    depends_on:
-      - redis
-
 volumes:
   pgdata:
   redis-data:
-  cloudbeaver-data:
-  redisinsight-data:
 
 networks:
   backend:

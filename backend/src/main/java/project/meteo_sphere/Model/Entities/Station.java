@@ -17,7 +17,7 @@ public class Station {
     @Id
     @Column(name = "id_station")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id_station;
+    private Integer idStation;
 
     @Column(name = "num_poste", length = 8)
     private String num_poste;
@@ -33,9 +33,6 @@ public class Station {
 
     @Column(name = "altitude")
     private Integer altitude;
-
-    @Column(name = "geom", columnDefinition = "geometry(Point,4326)")
-    private Point geom;
 
     @ManyToOne
     @JoinColumn(name = "id_departement", nullable = false)
@@ -61,16 +58,16 @@ public class Station {
      * @return the station's id
      */
     public Integer getIdStation() {
-        return id_station;
+        return idStation;
     }
 
     /**
      * Sets the unique id of the station.
      *
-     * @param id_station the station's id
+     * @param idStation the station's id
      */
-    public void setIdStation(Integer id_station) {
-        this.id_station = id_station;
+    public void setIdStation(Integer idStation) {
+        this.idStation = idStation;
     }
 
     /**
@@ -197,13 +194,5 @@ public class Station {
      */
     public void setObservations(List<Observation> observations) {
         this.observations = observations;
-    }
-
-    public Point getGeom() {
-        return geom;
-    }
-
-    public void setGeom(Point geom) {
-        this.geom = geom;
     }
 }
