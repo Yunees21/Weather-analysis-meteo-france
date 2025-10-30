@@ -1,4 +1,4 @@
-package project.meteo_sphere.Model.Entities;
+package project.meteo_sphere.model.entities;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;

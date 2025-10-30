@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -16,11 +15,11 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import project.meteo_sphere.Model.Entities.Departement;
-import project.meteo_sphere.Model.Entities.Region;
-import project.meteo_sphere.Model.Services.Region.RegionService;
-import project.meteo_sphere.Repositories.Region.RegionRepository;
-import project.meteo_sphere.Repositories.Region.RegionWithDepartmentsDTO;
+import project.meteo_sphere.model.entities.Departement;
+import project.meteo_sphere.model.entities.Region;
+import project.meteo_sphere.model.services.region.RegionService;
+import project.meteo_sphere.repositories.region.RegionRepository;
+import project.meteo_sphere.repositories.region.RegionWithDepartmentsDTO;
 
 @ExtendWith(MockitoExtension.class)
 public class RegionServiceTest {
@@ -55,7 +54,7 @@ public class RegionServiceTest {
         Assertions.assertEquals("Occitanie", result.get().getNom());
 
         CompletableFuture<Region> notFound = regionService.findRegionByName("Inexistante");
-        Assertions.assertTrue(notFound.get() == null);
+        Assertions.assertNull(notFound.get());
     }
 
     @Test

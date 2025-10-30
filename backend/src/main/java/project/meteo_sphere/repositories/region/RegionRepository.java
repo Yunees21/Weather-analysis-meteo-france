@@ -1,6 +1,4 @@
-package project.meteo_sphere.Repositories.Region;
-
-import org.springframework.data.jpa.repository.EntityGraph;
+package project.meteo_sphere.repositories.region;
 
 import java.util.Optional;
 
@@ -8,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import project.meteo_sphere.Model.Entities.Region;
+import project.meteo_sphere.model.entities.Region;
 
 /**
  * Repository interface for Region entity.
@@ -28,7 +26,7 @@ public interface RegionRepository extends JpaRepository<Region, Integer> {
      * @param id the id of the region
      * @return Region with departements
      */
-    @Query("SELECT r FROM Region r LEFT JOIN FETCH r.departements WHERE r.id_region = :id")
+    @Query("SELECT r FROM Region r LEFT JOIN FETCH r.departements WHERE r.idRegion = :id")
     Optional<Region> findByIdWithDepartements(@Param("id") Integer id);
 
 }

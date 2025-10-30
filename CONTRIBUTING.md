@@ -57,19 +57,19 @@ Le code Python suit la [PEP 8](https://pep8.org/) avec des noms en **français**
 ### Variables et fonctions
 
 - Utiliser `snake_case` (minuscules avec underscores)
-- Noms en français et explicites
+- Noms en  français quand c'est en rapport avec les données sinon anglais et explicites
 
 
 ### Classes
 
 - Utiliser `PascalCase` (première lettre de chaque mot en majuscule)
-- Noms en français
+- Noms en  français quand c'est en rapport avec les données sinon anglais et explicites
 
 
 ### Constantes
 
 - Utiliser des MAJUSCULES avec underscores
-- Noms en français 
+- Noms en français quand c'est en rapport avec les données sinon anglais et explicites
 
 
 ### Exemple complet Python
@@ -106,13 +106,13 @@ Le code Java suit les conventions standard avec des noms en **français**.
 ### Variables et méthodes
 
 - Utiliser `camelCase` (première lettre en minuscule)
-- Noms en français
+- Noms en  français quand c'est en rapport avec les données sinon anglais et explicites
 
 
 ### Classes et interfaces
 
 - Utiliser `PascalCase`
-- Noms en français
+- Noms en  français quand c'est en rapport avec les données sinon anglais et explicites
 - Interfaces peuvent commencer par `I`
 
 

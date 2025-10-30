@@ -1,4 +1,4 @@
-package project.meteo_sphere.Controllers;
+package project.meteo_sphere.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import project.meteo_sphere.Model.Entities.Station;
-import project.meteo_sphere.Model.Services.Station.IStationService;
+import project.meteo_sphere.model.entities.Station;
+import project.meteo_sphere.model.services.station.IStationService;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -46,7 +46,7 @@ public class StationController {
     public CompletableFuture<ResponseEntity<Iterable<Station>>> findAll() {
         CompletableFuture<List<Station>> stationsFuture = this.service.findAllStations();
 
-        return stationsFuture.thenApply(stations -> ResponseEntity.ok(stations));
+        return stationsFuture.thenApply(ResponseEntity::ok);
     }
 
 

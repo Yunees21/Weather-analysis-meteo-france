@@ -1,10 +1,10 @@
-package project.meteo_sphere.Controllers;
+package project.meteo_sphere.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import project.meteo_sphere.Model.Entities.Observation;
-import project.meteo_sphere.Model.Services.ObservationService;
+import project.meteo_sphere.model.entities.Observation;
+import project.meteo_sphere.model.services.ObservationService;
 import project.meteo_sphere.dto.StatResult;
 import org.springframework.http.*;
 

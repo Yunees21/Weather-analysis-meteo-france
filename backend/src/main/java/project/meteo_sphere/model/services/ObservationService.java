@@ -1,15 +1,14 @@
-package project.meteo_sphere.Model.Services;
+package project.meteo_sphere.model.services;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import project.meteo_sphere.Model.Entities.Observation;
-import project.meteo_sphere.Repositories.ObservationRepository;
-import project.meteo_sphere.Model.Entities.Departement;
-import project.meteo_sphere.Model.Entities.Region;
+import project.meteo_sphere.model.entities.Observation;
+import project.meteo_sphere.repositories.ObservationRepository;
+import project.meteo_sphere.model.entities.Departement;
+import project.meteo_sphere.model.entities.Region;
 import project.meteo_sphere.dto.StatResult;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.lang.reflect.Method;

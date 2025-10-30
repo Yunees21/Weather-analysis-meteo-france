@@ -1,4 +1,4 @@
-package project.meteo_sphere.Model.Services.Region;
+package project.meteo_sphere.model.services.region;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -6,10 +6,9 @@ import java.util.concurrent.CompletableFuture;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
-import project.meteo_sphere.Model.Entities.Departement;
-import project.meteo_sphere.Model.Entities.Region;
-import project.meteo_sphere.Repositories.Region.RegionRepository;
-import project.meteo_sphere.Repositories.Region.RegionWithDepartmentsDTO;
+import project.meteo_sphere.model.entities.Region;
+import project.meteo_sphere.repositories.region.RegionRepository;
+import project.meteo_sphere.repositories.region.RegionWithDepartmentsDTO;
 
 /*
  * Service for Region entity.
@@ -51,7 +50,7 @@ public class RegionService implements IRegionService {
 
     @Override
     public CompletableFuture<List<Region>> getAllRegion() {
-        return CompletableFuture.supplyAsync(() -> regionRepository.findAll());
+        return CompletableFuture.supplyAsync(regionRepository::findAll);
     }
 
     @Override

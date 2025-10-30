@@ -1,6 +1,6 @@
-package project.meteo_sphere.Model.Services.Station;
+package project.meteo_sphere.model.services.station;
 
-import project.meteo_sphere.Model.Entities.Station;
+import project.meteo_sphere.model.entities.Station;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;

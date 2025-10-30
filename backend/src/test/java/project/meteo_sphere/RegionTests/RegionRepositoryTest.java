@@ -10,9 +10,9 @@ import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabas
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 
-import project.meteo_sphere.Model.Entities.Departement;
-import project.meteo_sphere.Model.Entities.Region;
-import project.meteo_sphere.Repositories.Region.RegionRepository;
+import project.meteo_sphere.model.entities.Departement;
+import project.meteo_sphere.model.entities.Region;
+import project.meteo_sphere.repositories.region.RegionRepository;
 
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)

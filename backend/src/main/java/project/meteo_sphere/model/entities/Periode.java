@@ -1,4 +1,4 @@
-package project.meteo_sphere.Model.Entities;
+package project.meteo_sphere.model.entities;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;

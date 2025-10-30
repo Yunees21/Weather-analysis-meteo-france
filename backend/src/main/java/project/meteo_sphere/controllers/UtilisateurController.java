@@ -1,11 +1,11 @@
 
-package project.meteo_sphere.Controllers;
+package project.meteo_sphere.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import project.meteo_sphere.Model.Entities.Utilisateur;
-import project.meteo_sphere.Model.Services.UtilisateurService;
+import project.meteo_sphere.model.entities.Utilisateur;
+import project.meteo_sphere.model.services.UtilisateurService;
 import java.util.List;
 
 /**

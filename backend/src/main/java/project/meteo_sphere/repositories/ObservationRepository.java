@@ -1,4 +1,4 @@
-package project.meteo_sphere.Repositories;
+package project.meteo_sphere.repositories;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.data.jpa.repository.EntityGraph;
 
 import io.lettuce.core.dynamic.annotation.Param;
-import project.meteo_sphere.Model.Entities.Observation;
+import project.meteo_sphere.model.entities.Observation;
 
 import java.util.List;
 import java.util.Optional;
@@ -85,7 +85,7 @@ public interface ObservationRepository extends JpaRepository<Observation, Intege
      * 
      */
     @Query("SELECT o FROM Observation o WHERE o.station.idStation = :idStation " +
-            "ORDER BY o.periode.date_fin DESC LIMIT 1")
+            "ORDER BY o.periode.dateFin DESC LIMIT 1")
     Optional<Observation> findLatestByStation(@Param("idStation") Integer idStation);
 
 }

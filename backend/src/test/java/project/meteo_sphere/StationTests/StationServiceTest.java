@@ -7,11 +7,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import project.meteo_sphere.Model.Entities.Station;
-import project.meteo_sphere.Model.Services.Station.StationService;
-import project.meteo_sphere.Repositories.StationRepository;
+import project.meteo_sphere.model.entities.Station;
+import project.meteo_sphere.model.services.station.StationService;
+import project.meteo_sphere.repositories.StationRepository;
 
-import javax.swing.text.html.Option;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 

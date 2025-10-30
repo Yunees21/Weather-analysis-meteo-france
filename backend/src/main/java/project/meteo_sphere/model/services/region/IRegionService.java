@@ -1,12 +1,12 @@
-package project.meteo_sphere.Model.Services.Region;
+package project.meteo_sphere.model.services.region;
 
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-import project.meteo_sphere.Model.Entities.Region;
-import project.meteo_sphere.Repositories.Region.RegionWithDepartmentsDTO;
-import project.meteo_sphere.Model.Entities.Departement;
+import project.meteo_sphere.model.entities.Region;
+import project.meteo_sphere.repositories.region.RegionWithDepartmentsDTO;
+
 /*
  * Service interface for Region entity.
  */

@@ -1,9 +1,9 @@
-package project.meteo_sphere.Model.Services.Station;
+package project.meteo_sphere.model.services.station;
 
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
-import project.meteo_sphere.Model.Entities.Station;
-import project.meteo_sphere.Repositories.StationRepository;
+import project.meteo_sphere.model.entities.Station;
+import project.meteo_sphere.repositories.StationRepository;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;

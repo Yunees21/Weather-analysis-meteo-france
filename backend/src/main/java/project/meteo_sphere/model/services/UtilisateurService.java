@@ -1,12 +1,12 @@
-package project.meteo_sphere.Model.Services;
+package project.meteo_sphere.model.services;
 
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import project.meteo_sphere.Model.Entities.Utilisateur;
-import project.meteo_sphere.Repositories.UtilisateurRepository;
+import project.meteo_sphere.model.entities.Utilisateur;
+import project.meteo_sphere.repositories.UtilisateurRepository;
 
 
 /**

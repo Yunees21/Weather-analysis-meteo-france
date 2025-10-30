@@ -1,4 +1,4 @@
-package project.meteo_sphere.Controllers;
+package project.meteo_sphere.controllers;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -10,10 +10,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import project.meteo_sphere.Model.Entities.Departement;
-import project.meteo_sphere.Model.Entities.Region;
-import project.meteo_sphere.Model.Services.Region.IRegionService;
-import project.meteo_sphere.Repositories.Region.RegionWithDepartmentsDTO;
+import project.meteo_sphere.model.entities.Region;
+import project.meteo_sphere.model.services.region.IRegionService;
+import project.meteo_sphere.repositories.region.RegionWithDepartmentsDTO;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 

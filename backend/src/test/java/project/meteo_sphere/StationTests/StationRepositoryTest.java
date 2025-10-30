@@ -6,8 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
-import project.meteo_sphere.Model.Entities.Station;
-import project.meteo_sphere.Repositories.StationRepository;
+import project.meteo_sphere.model.entities.Station;
+import project.meteo_sphere.repositories.StationRepository;
 
 import java.util.Optional;
 

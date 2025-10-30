@@ -1,8 +1,8 @@
-package project.meteo_sphere.Repositories.Region;
+package project.meteo_sphere.repositories.region;
 
 import java.util.List;
 
-import project.meteo_sphere.Model.Entities.Departement;
+import project.meteo_sphere.model.entities.Departement;
 
 /*
  * Data Transfer Object for Region with its Departments.
