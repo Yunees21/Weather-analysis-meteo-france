@@ -1,7 +1,7 @@
 import { Departement } from "../departement/departement.model";
 
 export interface Station {
-  id_station: number;
+  idStation: number;
   num_poste: string;
   nom: string;
   latitude: number;

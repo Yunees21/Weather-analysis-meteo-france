@@ -20,7 +20,8 @@ export const routes: Routes = [
   { path: 'profil', component: Profil },
   { path: 'liststations', component: StationsList },
   { path: 'map', component: FranceMap },
-  { path: 'station/:stationId', component: ObservationsStations },
+  { path: 'station/:id', component: ObservationsStations },
+ 
     
   { path: '**', redirectTo: '' }
 ];

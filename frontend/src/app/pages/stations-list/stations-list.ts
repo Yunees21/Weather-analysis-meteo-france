@@ -1,44 +1,79 @@
-import { Component , OnInit} from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { STATIONS } from '../../models/donnee/donnee';
-import { OBSERVATIONS } from '../../models/donnee/donnee';
 import { RouterModule } from '@angular/router';
-import { Station } from '../../models/station/station.model';
 import { FormsModule } from '@angular/forms';
+import { Station } from '../../models/station/station.model';
 import { Observation } from '../../models/observation/observation.model';
+import { Api } from '../../services/api';
+import { forkJoin } from 'rxjs';
+
+interface TempStats {
+  moyenne?: number;
+  min?: number;
+  max?: number;
+}
+
+
 @Component({
   selector: 'app-stations-list',
   imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './stations-list.html',
-  styleUrl: './stations-list.scss'
+  styleUrls: ['./stations-list.scss']
 })
 export class StationsList implements OnInit { 
 
   stations: Station[] = [];
-  observations: Observation[] = [];
+  filteredStations: Station[] = [];
+  statsMap: { [id: number]: TempStats } = {};
+  displayedCount = 4;  // afficher seulement 4 au départ
+  searchTerm = '';     // barre de recherche
 
-  constructor() {}
+  constructor(private api: Api, private cd: ChangeDetectorRef) {}
 
   ngOnInit(): void {
-    this.stations = STATIONS;
-    this.observations = OBSERVATIONS;
+    this.api.getAllStations().subscribe({
+      next: stations => {
+        this.stations = stations;
+        this.filteredStations = stations; // filtrage initial
+
+        // charger les stats pour chaque station
+        stations.forEach(station => {
+          const id = station.idStation;
+          if (id != null) {
+            forkJoin({
+              moyenne: this.api.getAverageTemperatureByStation(id),
+              min: this.api.getMinTemperatureByStation(id),
+              max: this.api.getMaxTemperatureByStation(id)
+            }).subscribe({
+              next: stats => {
+                this.statsMap[id] = stats;
+                this.cd.detectChanges();
+              },
+              error: () => {
+                this.statsMap[id] = { moyenne: undefined, min: undefined, max: undefined };
+              }
+            });
+          }
+        });
+      },
+      error: err => console.error('getAllStations error:', err)
+    });
   }
 
-  getObservationForStation(stationId: number): Observation | null {
-    return this.observations.find(obs => obs.id_station === stationId) || null;
+  getStats(idStation: number): TempStats {
+    return this.statsMap[idStation] || { moyenne: undefined, min: undefined, max: undefined };
   }
 
-  getTempColor(temp: number): string {
-    if (temp >= 35) return 'temp-red';
-    if (temp >= 25) return 'temp-orange';
-    return 'temp-blue';
+  loadMore() {
+    this.displayedCount += 4; // ajouter 4 stations à chaque clic
   }
 
-  getStationStatus(index: number): string {
-    if (index % 3 === 0) return 'Active';
-    if (index % 3 === 1) return 'Maintenance';
-    return 'Inactive';
+  onSearch() {
+    const term = this.searchTerm.toLowerCase();
+    this.filteredStations = this.stations.filter(station =>
+      station.nom.toLowerCase().includes(term) ||
+      station.departement?.nom?.toLowerCase().includes(term)
+    );
+    this.displayedCount = 4; // reset affichage après filtrage
   }
-
-  
 }

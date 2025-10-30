@@ -1,30 +1,20 @@
 <div class="stations-container">
-  <div class="stats-header">
-    <div class="stats-info">
-      <div>
-        <h2>Stations météorologiques</h2>
-        <p class="stats-text">
-          Liste des stations avec les dernières observations enregistrées.
-        </p>
-      </div>
-      
-      <div class="legend-badges">
-        <div class="legend-item red">
-          <div class="legend-dot"></div>
-          <span>Température élevée</span>
-        </div>
-        <div class="legend-item orange">
-          <div class="legend-dot"></div>
-          <span>Température modérée</span>
-        </div>
-      </div>
-    </div>
+
+  <!-- Barre de recherche centrée -->
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Rechercher par nom ou département..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
   </div>
 
+  <!-- Grid des stations -->
   <div class="stations-grid">
     <a
-      *ngFor="let station of stations; let i = index"
-      [routerLink]="['/station', station.id_station]"
+      *ngFor="let station of filteredStations | slice:0:displayedCount"
+      [routerLink]="['/station', station.idStation]"
       class="station-card-link"
     >
       <div class="station-card">
@@ -34,68 +24,50 @@
               <div
                 class="station-icon"
                 [ngClass]="{
-                  'bg-red': getObservationForStation(station.id_station)?.TM ?? 0 >= 35,
-                  'bg-orange':
-                    getObservationForStation(station.id_station)?.TM ?? 0 >= 25 &&
-                    getObservationForStation(station.id_station)?.TM ?? 0 < 35,
-                  'bg-blue':
-                    getObservationForStation(station.id_station)?.TM ?? 0 < 25
-                    
+                  'bg-red': (getStats(station.idStation).moyenne ?? 0) >= 35,
+                  'bg-orange': (getStats(station.idStation).moyenne ?? 0) >= 25 && (getStats(station.idStation).moyenne ?? 0) < 35,
+                  'bg-blue': (getStats(station.idStation).moyenne ?? 0) < 25
                 }"
               >
                 🌦️
               </div>
               <div>
-               <h3>
                 <p class="station-location">
-                  {{ station.departement?.nom }} / {{ station.departement?.region?.nom }}
+                  {{ station.departement?.nom }} / {{ station.nom }}
                 </p>
-                </h3>
+                <h3>{{ station.nom }}</h3>
               </div>
             </div>
-            
-            >
           </div>
 
           <div class="metrics-grid">
             <div class="metric-box">
-              <div>
-                <p class="metric-label">Température moyenne</p>
-                <p
-                  class="metric-value"
-                  [ngClass]="
-                    getTempColor(
-                      getObservationForStation(station.id_station)?.TM ?? 0
-                    )
-                  "
-                >
-                  {{
-                    getObservationForStation(station.id_station)
-                      ? getObservationForStation(station.id_station)?.TM + ' °C'
-                      : '--'
-                  }}
-                </p>
-              </div>
+              <p class="metric-label">Température moyenne</p>
+              <p class="metric-value">
+                {{ getStats(station.idStation).moyenne ?? '--' }} °C
+              </p>
             </div>
             <div class="metric-box">
-              <div>
-                <p class="metric-label">Humidité moyenne</p>
-                <p class="metric-value">
-                  {{
-                    getObservationForStation(station.id_station)
-                      ? getObservationForStation(station.id_station)?.UMM + ' %'
-                      : '--'
-                  }}
-                </p>
-              </div>
+              <p class="metric-label">Température minimale</p>
+              <p class="metric-value">
+                {{ getStats(station.idStation).min ?? '--' }} °C
+              </p>
+            </div>
+            <div class="metric-box">
+              <p class="metric-label">Température maximale</p>
+              <p class="metric-value">
+                {{ getStats(station.idStation).max ?? '--' }} °C
+              </p>
             </div>
           </div>
 
-          <div class="card-footer">
-            <p class="update-time">Dernière mise à jour : {{ '2025-10-20' }}</p>
-          </div>
+          
         </div>
       </div>
     </a>
+  </div>
+
+  <div class="load-more" *ngIf="displayedCount < filteredStations.length">
+    <button (click)="loadMore()">Voir plus</button>
   </div>
 </div>

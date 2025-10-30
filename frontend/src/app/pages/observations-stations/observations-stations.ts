@@ -1,82 +1,127 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { STATIONS, OBSERVATIONS, DEPARTEMENTS, REGIONS } from '../../models/donnee/donnee';
+import { Api } from '../../services/api';
+import { Observation } from '../../models/observation/observation.model';
+import { Station } from '../../models/station/station.model';
+import { FormsModule } from '@angular/forms';
 
+interface Metric {
+  label: string;
+  value: string | number;
+  colorClass?: string;
+  unit?: string;
+}
+
+interface ObservationGroup {
+  periode: string;
+  tempMetrics: Metric[];
+  precipitationMetrics: Metric[];
+  windMetrics: Metric[];
+  otherMetrics: Metric[];
+}
 
 @Component({
   selector: 'app-observations-stations',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './observations-stations.html',
   styleUrl: './observations-stations.scss'
 })
 export class ObservationsStations implements OnInit {
-  stationId!: number;
-  station: any;
-  observation: any;
-  departementName!: string;
-  regionName!: string;
 
-  generalMetrics: any[] = [];
-  eventMetrics: any[] = [];
-  energyMetrics: any[] = [];
+   station!: Station;
+  departementName = '';
+  regionName = '';
 
-  constructor(private route: ActivatedRoute) {
-    this.route.params.subscribe(params => {
-      this.stationId = +params['stationId'];
-      this.loadData();
+  observations: Observation[] = [];
+  periods: string[] = [];
+  selectedPeriod: string | null = null;
+
+  tempMetrics: Metric[] = [];
+  precipitationMetrics: Metric[] = [];
+  windMetrics: Metric[] = [];
+  otherMetrics: Metric[] = [];
+
+  constructor(private route: ActivatedRoute, private api: Api) {}
+
+  ngOnInit(): void {
+    const idStation = Number(this.route.snapshot.paramMap.get('id'));
+    if (!idStation) return;
+
+    // Récupérer les infos de la station
+    this.api.getStationById(idStation).subscribe(station => {
+      this.station = station;
+      this.departementName = station.departement?.nom ?? '';
+      this.regionName = station.departement?.region?.nom ?? '';
+    });
+
+    // Récupérer toutes les observations
+    this.api.getObservationsByStation(idStation).subscribe(obsList => {
+      this.observations = obsList;
+
+      // Extraire les périodes disponibles pour le select
+      this.periods = obsList.map(obs => {
+        if (!obs.periode) return 'Période inconnue';
+        return `${obs.periode.dateDebut} → ${obs.periode.dateFin}`;
+      });
+      // Sélectionner par défaut la première période
+      this.selectedPeriod = this.periods[0];
+
+      this.updateMetrics();
     });
   }
 
-  ngOnInit(): void {}
+  updateMetrics(): void {
+    if (!this.selectedPeriod) return;
 
-  private loadData(): void {
-    this.station = STATIONS.find(s => s.id_station === this.stationId);
-    this.observation = OBSERVATIONS.find(o => o.id_station === this.stationId);
+    const obs = this.observations.find(o => {
+      const period = o.periode ? `${o.periode.dateDebut} → ${o.periode.dateFin}` : 'Période inconnue';
+      return period === this.selectedPeriod;
+    });
+    if (!obs) return;
 
-    const dep = DEPARTEMENTS.find(d => d.id_departement === this.station?.id_departement);
-    this.departementName = dep?.nom || '';
-    const region = REGIONS.find(r => r.id_region === dep?.id_region);
-    this.regionName = region?.nom || '';
+    // Températures
+    this.tempMetrics = [
+      { label: 'Température moyenne', value: obs.tm ?? 'Non fourni', unit: '°C', colorClass: this.getTempColor(obs.tm) },
+      { label: 'Température minimale', value: obs.tn ?? 'Non fourni', unit: '°C', colorClass: this.getTempColor(obs.tn) },
+      { label: 'Température maximale', value: obs.tx ?? 'Non fourni', unit: '°C', colorClass: this.getTempColor(obs.tx) },
+      { label: 'Température max absolue', value: obs.txab ?? 'Non fourni', unit: '°C' },
+      { label: 'Température min absolue', value: obs.tnab ?? 'Non fourni', unit: '°C' }
+    ];
 
-    if(this.observation) {
-      this.generalMetrics = [
-        { label: 'Température moyenne', value: this.observation.TM + ' °C', colorClass: this.getTempColor(this.observation.TM) },
-        { label: 'Température maximale', value: this.observation.TX + ' °C', colorClass: this.getTempColor(this.observation.TX) },
-        { label: 'Température minimale', value: this.observation.TN + ' °C', colorClass: this.getTempColor(this.observation.TN) },
-        { label: 'Température maximale absolue', value: this.observation.TXAB + ' °C', colorClass: this.getTempColor(this.observation.TXAB) },
-        { label: 'Température minimale absolue', value: this.observation.TNAB + ' °C', colorClass: this.getTempColor(this.observation.TNAB) },
-        { label: 'Humidité moyenne', value: this.observation.UMM + ' %', colorClass: 'metric-value' }
-      ];
+    // Précipitations
+    this.precipitationMetrics = [
+      { label: 'Précipitations totales', value: obs.rr ?? 'Non fourni', unit: 'mm' },
+      { label: 'Précipitations absolues', value: obs.rrab ?? 'Non fourni', unit: 'mm' },
+      { label: 'Nb jours pluie ≥ 10mm', value: obs.nbjrr10 ?? 'Non fourni' }
+    ];
 
-      this.eventMetrics = [
-        { label: 'Précipitations totales', value: this.observation.RR + ' mm' },
-        { label: 'Précipitations absolues', value: this.observation.RRAB + ' mm' },
-        { label: 'Jours avec pluie ≥10mm', value: this.observation.NBJRR10 },
-        { label: 'Jours de gelées', value: this.observation.NBJGELEE },
-        { label: 'Jours avec TX ≥30°C', value: this.observation.NBJTX30 },
-        { label: 'Jours avec TX ≥35°C', value: this.observation.NBJTX35 },
-        { label: 'Vitesse maximale du vent', value: this.observation.FXIAB + ' m/s' },
-        { label: 'Jours avec vent ≥16 m/s', value: this.observation.NBJFF16 },
-        { label: 'Jours instables', value: this.observation.NBSIGMA80 },
-        { label: 'Jours avec neige', value: this.observation.NBJNEIG },
-        { label: 'Jours avec grêle', value: this.observation.NBJGREL },
-        { label: 'Jours avec orages', value: this.observation.NBJORAG },
-        { label: 'Jours avec brouillard', value: this.observation.NBJBROU }
-      ];
+    // Vent & événements
+    this.windMetrics = [
+      { label: 'Vitesse max du vent', value: obs.fxiab ?? 'Non fourni', unit: 'm/s' },
+      { label: 'Nb jours vent ≥ 16 m/s', value: obs.nbjff16 ?? 'Non fourni' },
+      { label: 'Ensoleillement instantané', value: obs.inst ?? 'Non fourni' }
+    ];
 
-      this.energyMetrics = [
-        { label: 'Ensoleillement instantané', value: this.observation.INST },
-        { label: 'Évapotranspiration potentielle', value: this.observation.ETP },
-        { label: 'Rayonnement global', value: this.observation.GLOT }
-      ];
-    }
+    // Autres mesures
+    this.otherMetrics = [
+      { label: 'Nb jours de gelées', value: obs.nbjgelee ?? 'Non fourni' },
+      { label: 'Humidité moyenne', value: obs.umm ?? 'Non fourni', unit: '%' },
+      { label: 'Évapotranspiration potentielle', value: obs.etp ?? 'Non fourni', unit: 'mm' },
+      { label: 'Rayonnement global', value: obs.glot ?? 'Non fourni', unit: 'W/m²' },
+      { label: 'Nb jours grêle', value: obs.nbjgrel ?? 'Non fourni' },
+      { label: 'Nb jours orages', value: obs.nbjorag ?? 'Non fourni' },
+      { label: 'Nb jours brouillard', value: obs.nbjbrou ?? 'Non fourni' },
+      { label: 'Nb jours instables', value: obs.nbsigma80 ?? 'Non fourni' },
+      { label: 'Nb jours neige', value: obs.nbjneig ?? 'Non fourni' }
+    ];
   }
 
-  getTempColor(temp: number): string {
-    if(temp >= 35) return 'temp-red';
-    if(temp >= 25) return 'temp-orange';
+  getTempColor(value: number | undefined): string {
+    if (value === undefined || value === null) return '';
+    if (value >= 35) return 'temp-red';
+    if (value >= 25) return 'temp-orange';
     return 'temp-blue';
   }
 }
