@@ -22,29 +22,29 @@ public class Observation {
     @Column(name = "id_observation")
     private Integer idObservation;
 
-    @Column(name = "tm") private BigDecimal TM;
-    @Column(name = "tx") private BigDecimal TX;
-    @Column(name = "tn") private BigDecimal TN;
-    @Column(name = "txab") private BigDecimal TXAB;
-    @Column(name = "rr") private BigDecimal RR;
-    @Column(name = "rrab") private BigDecimal RRAB;
-    @Column(name = "etp") private BigDecimal ETP;
+    @Column(name = "tm") private BigDecimal tm;
+    @Column(name = "tx") private BigDecimal tx;
+    @Column(name = "tn") private BigDecimal tn;
+    @Column(name = "txab") private BigDecimal txab;
+    @Column(name = "rr") private BigDecimal rr;
+    @Column(name = "rrab") private BigDecimal rrab;
+    @Column(name = "etp") private BigDecimal etp;
 
-    @Column(name = "tnab") private Integer TNAB;
-    @Column(name = "nbjrr10") private Integer NBJRR10;
-    @Column(name = "nbjgelee") private Integer NBJGELEE;
-    @Column(name = "nbjtx30") private Integer NBJTX30;
-    @Column(name = "nbjtx35") private Integer NBJTX35;
-    @Column(name = "fxiab") private Integer FXIAB;
-    @Column(name = "nbjff16") private Integer NBJFF16;
-    @Column(name = "inst") private Integer INST;
-    @Column(name = "nbsigma80") private Integer NBSIGMA80;
-    @Column(name = "nbjneig") private Integer NBJNEIG;
-    @Column(name = "umm") private Integer UMM;
-    @Column(name = "glot") private Integer GLOT;
-    @Column(name = "nbjgrel") private Integer NBJGREL;
-    @Column(name = "nbjorag") private Integer NBJORAG;
-    @Column(name = "nbjbrou") private Integer NBJBROU;
+    @Column(name = "tnab") private Integer tnab;
+    @Column(name = "nbjrr10") private Integer nbjrr10;
+    @Column(name = "nbjgelee") private Integer nbjgelee;
+    @Column(name = "nbjtx30") private Integer nbjtx30;
+    @Column(name = "nbjtx35") private Integer nbjtx35;
+    @Column(name = "fxiab") private Integer fxiab;
+    @Column(name = "nbjff16") private Integer nbjff16;
+    @Column(name = "inst") private Integer inst;
+    @Column(name = "nbsigma80") private Integer nbsigma80;
+    @Column(name = "nbjneig") private Integer nbjneig;
+    @Column(name = "umm") private Integer umm;
+    @Column(name = "glot") private Integer glot;
+    @Column(name = "nbjgrel") private Integer nbjgrel;
+    @Column(name = "nbjorag") private Integer nbjorag;
+    @Column(name = "nbjbrou") private Integer nbjbrou;
 
     @ManyToOne
     @JoinColumn(name = "id_station", nullable = false)
