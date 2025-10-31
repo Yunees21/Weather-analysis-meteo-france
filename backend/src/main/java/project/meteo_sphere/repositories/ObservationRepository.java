@@ -12,35 +12,39 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Repository pour l'entité Observation .
+ * Repository interface for managing Observation entities.
  */
 @Repository
 public interface ObservationRepository extends JpaRepository<Observation, Integer> {
 
     /**
-     * trouver une observation par son Id
+     * Find an observation by its ID.
      */
     Optional<Observation> findById(Integer id);
 
     /**
-     * trouver toutes les observation par station
+     * Find all observations by station.
      */
-    List<Observation> findByStation_IdStation(Integer id_station);
+    List<Observation> findByStation_IdStation(Integer idStation);
 
     /**
-     * Trouver toutes les observations par periode.
+     * Find all observations by period.
      */
-    List<Observation> findByPeriode_IdPeriode(Integer id_periode);
+
+    List<Observation> findByPeriode_IdPeriode(Integer idPeriode);
     
     /**
-     * Trouver une observation par station et par periode.
+     * Find an observation by station and period.
      */
     Optional<Observation> findByPeriode_IdPeriodeAndStation_IdStation(Integer idPeriode, Integer idStation);
 
 
-    
-
-    
+   
+    /**
+     * Find all observations with related entities by period ID.
+     * @param idPeriode  The ID of the period
+     * @return List of Observations with related entities loaded
+     */
     @EntityGraph(attributePaths = {
         "station",
         "station.departement",
@@ -50,39 +54,50 @@ public interface ObservationRepository extends JpaRepository<Observation, Intege
     List<Observation> findAllByPeriode_IdPeriode(Integer idPeriode);
 
     
+    /**
+     * Find all observations by station ID and period ID.
+     * @param idStation  The ID of the station
+     * @param idPeriode  The ID of the period
+     * @return List of Observations
+     */
     List<Observation> findAllByStation_IdStationAndPeriode_IdPeriode(Integer idStation, Integer idPeriode);
 
 
 
     /**
-     * Trouver toutes les observations d'un departement.
+     * Find all observations by department ID.
      */
     @Query("SELECT o FROM Observation o WHERE o.station.departement.idDepartement = :idDepartement")
     List<Observation> findByDepartement_IdDepartement(@Param("idDepartement") Integer idDepartement);
 
 
     /**
-     * Obtenir la moyenne des temperatures moyennes pour une station
+     * Obtain the average temperature for a station.
+     * @param idStation  The ID of the station
+     * @return The average temperature
      */
-    @Query("SELECT AVG(o.TM) FROM Observation o WHERE o.station.idStation = :idStation")
+    @Query("SELECT AVG(o.tm) FROM Observation o WHERE o.station.idStation = :idStation")
     Double findAverageTemperatureByStation(@Param("idStation") Integer idStation);
 
     /**
-     * Obtenir la moyenne des temperatures maximales pour une station
+     * Obtain the average maximum temperature for a station.
+     * @param idStation  The ID of the station
+     * @return The average maximum temperature
      */
-    @Query("SELECT AVG(o.TX) FROM Observation o WHERE o.station.idStation = :idStation")
+    @Query("SELECT AVG(o.tx) FROM Observation o WHERE o.station.idStation = :idStation")
     Double findMaxTemperatureByStation(@Param("idStation") Integer idStation);
 
 
     /**
-     * Obtenir la moyenne des temperatures minimales pour une station
+     * Obtain the average minimum temperature for a station.
+     * @param idStation  The ID of the station
+     * @return The average minimum temperature
      */
-    @Query("SELECT AVG(o.TN) FROM Observation o WHERE o.station.idStation = :idStation")
+    @Query("SELECT AVG(o.tn) FROM Observation o WHERE o.station.idStation = :idStation")
     Double findMinTemperatureByStation(@Param("idStation") Integer idStation);
 
      /**
-     * Obtenir la dernière observation d'une station.
-     * 
+     * Obtain the latest observation for a station.
      */
     @Query("SELECT o FROM Observation o WHERE o.station.idStation = :idStation " +
             "ORDER BY o.periode.dateFin DESC LIMIT 1")
