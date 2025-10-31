@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import project.meteo_sphere.model.entities.Observation;
-import project.meteo_sphere.model.services.ObservationService;
+import project.meteo_sphere.model.services.observation.IObservationService;
 import project.meteo_sphere.dto.StatResult;
 import org.springframework.http.*;
 
@@ -16,7 +16,7 @@ import java.util.Optional;
 public class ObservationController {
 
     @Autowired
-    private ObservationService observationService;
+    private IObservationService observationService;
 
     @GetMapping("/{id}")
     public ResponseEntity<?> getObservationById(@PathVariable Integer id) {

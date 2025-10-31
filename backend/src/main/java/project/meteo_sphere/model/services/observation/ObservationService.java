@@ -1,4 +1,4 @@
-package project.meteo_sphere.model.services;
+package project.meteo_sphere.model.services.observation;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -23,7 +23,7 @@ import static java.util.stream.Collectors.summingDouble;
  * Service layer for Observation entity.
  */
 @Service
-public class ObservationService {
+public class ObservationService implements IObservationService {
 
     @Autowired
     private ObservationRepository observationRepository;
@@ -32,36 +32,36 @@ public class ObservationService {
         return observationRepository.findById(id);
     }
 
-    public List<Observation> getByStation(Integer id_station) {
-        return observationRepository.findByStation_IdStation(id_station);
+    public List<Observation> getByStation(Integer idStation) {
+        return observationRepository.findByStation_IdStation(idStation);
     }
 
-    public List<Observation> getByPeriode(Integer id_periode) {
-        return observationRepository.findByPeriode_IdPeriode(id_periode);
+    public List<Observation> getByPeriode(Integer idPeriode) {
+        return observationRepository.findByPeriode_IdPeriode(idPeriode);
     }
 
-    public Optional<Observation> getByStationAndPeriode(Integer id_station, Integer id_periode){
-        return observationRepository.findByPeriode_IdPeriodeAndStation_IdStation(id_periode, id_station);
+    public Optional<Observation> getByStationAndPeriode(Integer idStation, Integer idPeriode){
+        return observationRepository.findByPeriode_IdPeriodeAndStation_IdStation(idPeriode, idStation);
     } 
 
-    public List<Observation> getByDepartement(Integer id_departement) {
-        return observationRepository.findByDepartement_IdDepartement(id_departement);
+    public List<Observation> getByDepartement(Integer idDepartement) {
+        return observationRepository.findByDepartement_IdDepartement(idDepartement);
     }
 
-    public Double getAverageTemperatureByStation(Integer id_station){
-        return observationRepository.findAverageTemperatureByStation(id_station);
+    public Double getAverageTemperatureByStation(Integer idStation){
+        return observationRepository.findAverageTemperatureByStation(idStation);
     }
     
-    public Double getMaxTemperatureByStation(Integer id_station){
-        return observationRepository.findMaxTemperatureByStation(id_station);
+    public Double getMaxTemperatureByStation(Integer idStation){
+        return observationRepository.findMaxTemperatureByStation(idStation);
     } 
 
-    public Double getMinTemperatureByStation(Integer id_station){
-        return observationRepository.findMinTemperatureByStation(id_station);
+    public Double getMinTemperatureByStation(Integer idStation){
+        return observationRepository.findMinTemperatureByStation(idStation);
     }
     
-    public Optional<Observation> getLatestByStation(Integer id_station){
-        return observationRepository.findLatestByStation(id_station);
+    public Optional<Observation> getLatestByStation(Integer idStation){
+        return observationRepository.findLatestByStation(idStation);
     }
 
 
@@ -185,7 +185,6 @@ public class ObservationService {
         return Optional.of(round2(sum));
     }
 
-    // --- Jours de canicule / gel (agrégés) ---
     public List<StatResult> nbJoursCaniculeParRegion(Integer idPeriode) {
         List<Observation> obs = observationRepository.findAllByPeriode_IdPeriode(idPeriode);
 
