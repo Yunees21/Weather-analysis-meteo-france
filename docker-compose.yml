@@ -63,6 +63,9 @@ services:
   etl:
     container_name: ETL
     image: python:3.11-slim
+    build:
+      context: ./etl
+      dockerfile: DockerFile
     depends_on:
       - postgres
     environment:
