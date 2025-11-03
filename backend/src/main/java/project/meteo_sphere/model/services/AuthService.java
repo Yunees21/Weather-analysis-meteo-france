@@ -20,6 +20,7 @@ public class AuthService {
 
     // Register a new utilisateur, generate a JWT, and save the token
     public String register(Utilisateur utilisateur) {
+        utilisateur.setRoleUtilisateur("USER");
         utilisateur.setMotDePasse(passwordEncoder.encode(utilisateur.getMotDePasse()));
         utilisateurRepository.save(utilisateur);
         String token = jwtService.generateToken(utilisateur.getMail());
