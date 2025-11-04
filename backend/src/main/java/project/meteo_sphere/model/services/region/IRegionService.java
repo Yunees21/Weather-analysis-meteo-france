@@ -2,7 +2,6 @@ package project.meteo_sphere.model.services.region;
 
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 import project.meteo_sphere.model.entities.Region;
 import project.meteo_sphere.repositories.region.RegionWithDepartmentsDTO;
@@ -15,51 +14,51 @@ public interface IRegionService {
      * Finds a region by Id.
      *
      * @param id the region identifier
-     * @return a CompletableFuture containing the Region
+     * @return The Region
      */
-    CompletableFuture<Region> findByIdRegion(Integer id);
+    Region findByIdRegion(Integer id);
 
      /**
      * Finds a region by name.
      *
      * @param name the region name
-     * @return a CompletableFuture containing the Region
+     * @return The Region
      */
-    CompletableFuture<Region> findRegionByName(String name);
+    Region findRegionByName(String name);
 
 
     /**
      * Gets the list of regions.
      *
-     * @return a CompletableFuture containing the list of regions
+     * @return The list of regions
      */
-    CompletableFuture<List<Region>> getAllRegion();
+    List<Region> getAllRegion();
 
     /**
      * Gets the list of departements for a given region id.
      *
      * @param id the region id
-     * @return a CompletableFuture containing the list of Departement
+     * @return a list of departements
      */
-    CompletableFuture<RegionWithDepartmentsDTO> getDepartementsByRegionId(Integer id);
+    RegionWithDepartmentsDTO getDepartementsByRegionId(Integer id);
 
     /**
      * Creates a new region.
      * @param region the region to create
-     * @return a CompletableFuture containing the created Region
+     * @return The created Region
      * 
      * @throws IllegalArgumentException if the region name is null or empty
      */
-    CompletableFuture<Region> createRegion(Region region);
+    Region createRegion(Region region);
 
 
     /**
      * Deletes a region by id.
      * 
      * @param id the id of the region to delete
-     * @return a CompletableFuture containing true if the region was deleted, false otherwise
+     * @return True if the region was deleted, false otherwise
      * 
      * @throws IllegalArgumentException if the region with the given id does not exist
      */
-    CompletableFuture<Boolean> deleteRegion(Integer id);
+    Boolean deleteRegion(Integer id);
 }

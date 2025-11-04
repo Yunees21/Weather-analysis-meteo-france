@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -38,8 +37,8 @@ public class RegionServiceTest {
 
         Mockito.when(regionRepository.findById(1)).thenReturn(Optional.of(region));
 
-        CompletableFuture<Region> result = regionService.findByIdRegion(1);
-        Assertions.assertEquals("Occitanie", result.get().getNom());
+        Region result = regionService.findByIdRegion(1);
+        Assertions.assertEquals("Occitanie", result.getNom());
     }
 
     @Test
@@ -50,11 +49,11 @@ public class RegionServiceTest {
 
         Mockito.when(regionRepository.findByNom("Occitanie")).thenReturn(Optional.of(region));
 
-        CompletableFuture<Region> result = regionService.findRegionByName("Occitanie");
-        Assertions.assertEquals("Occitanie", result.get().getNom());
+        Region result = regionService.findRegionByName("Occitanie");
+        Assertions.assertEquals("Occitanie", result.getNom());
 
-        CompletableFuture<Region> notFound = regionService.findRegionByName("Inexistante");
-        Assertions.assertNull(notFound.get());
+        Region notFound = regionService.findRegionByName("Inexistante");
+        Assertions.assertNull(notFound);
     }
 
     @Test
@@ -94,8 +93,7 @@ public class RegionServiceTest {
         //found case
         Mockito.when(regionRepository.findByIdWithDepartements(1)).thenReturn(Optional.of(region));
 
-        CompletableFuture<RegionWithDepartmentsDTO> resultFuture = regionService.getDepartementsByRegionId(1);
-        RegionWithDepartmentsDTO result = resultFuture.get();
+        RegionWithDepartmentsDTO result = regionService.getDepartementsByRegionId(1);
 
         Assertions.assertNotNull(result);
         Assertions.assertEquals("Occitanie", result.getNom());
@@ -106,8 +104,7 @@ public class RegionServiceTest {
         //not found case
         Mockito.when(regionRepository.findByIdWithDepartements(999)).thenReturn(Optional.empty());
 
-        CompletableFuture<RegionWithDepartmentsDTO> notFoundFuture = regionService.getDepartementsByRegionId(999);
-        RegionWithDepartmentsDTO notFound = notFoundFuture.get();
+        RegionWithDepartmentsDTO notFound = regionService.getDepartementsByRegionId(999);
         Assertions.assertNull(notFound);
     }
 
@@ -126,8 +123,7 @@ public class RegionServiceTest {
 
         Mockito.when(regionRepository.findAll()).thenReturn(regions);
 
-        CompletableFuture<List<Region>> resultFuture = regionService.getAllRegion();
-        List<Region> result = resultFuture.get();
+        List<Region> result = regionService.getAllRegion();
 
         Assertions.assertNotNull(result);
         Assertions.assertEquals(2, result.size());
@@ -146,8 +142,7 @@ public class RegionServiceTest {
             return r;
         });
 
-        CompletableFuture<Region> resultFuture = regionService.createRegion(region);
-        Region result = resultFuture.get();
+        Region result = regionService.createRegion(region);
 
         Assertions.assertNotNull(result);
         Assertions.assertEquals(1, result.getIdRegion());
@@ -158,8 +153,7 @@ public class RegionServiceTest {
         invalidRegion.setNom(null);
 
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            CompletableFuture<Region> invalidResultFuture = regionService.createRegion(invalidRegion);
-            invalidResultFuture.get();
+            regionService.createRegion(invalidRegion);
         });
 
         //name is empty
@@ -167,8 +161,7 @@ public class RegionServiceTest {
         emptyNameRegion.setNom("");
 
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            CompletableFuture<Region> emptyNameResultFuture = regionService.createRegion(emptyNameRegion);
-            emptyNameResultFuture.get();
+            regionService.createRegion(emptyNameRegion);
         });
     }
 
@@ -181,16 +174,14 @@ public class RegionServiceTest {
         
         Mockito.doNothing().when(regionRepository).deleteById(1);
 
-        CompletableFuture<Boolean> resultFuture = regionService.deleteRegion(1);
-        Boolean result = resultFuture.get();
+        Boolean result = regionService.deleteRegion(1);
 
         Assertions.assertTrue(result);
 
         Mockito.when(regionRepository.existsById(1)).thenReturn(false);
 
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            CompletableFuture<Boolean> invalidResultFuture = regionService.deleteRegion(1);
-            invalidResultFuture.get();
+            regionService.deleteRegion(1);
         });
     }
 }

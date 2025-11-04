@@ -1,7 +1,5 @@
 package project.meteo_sphere.controllers;
 
-import java.util.concurrent.CompletableFuture;
-
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -42,39 +40,25 @@ public class RegionController {
      * @return ResponseEntity containing the region if found, or 404 if not found
      */
     @GetMapping("/{id}")
-    public CompletableFuture<ResponseEntity<Region>> findByIdRegion(@PathVariable Integer id) {
-
-        CompletableFuture<Region> reg = this.regionService.findByIdRegion(id);
-
-        CompletableFuture<ResponseEntity<Region>> responseFuture = reg.thenApply(region -> {
-            ResponseEntity<Region> response;
-            if (region != null) {
-                response = ResponseEntity.ok(region);
-            } else {
-                response = ResponseEntity.notFound().build();
-            }
-            return response;
-        });
-
-        return responseFuture;
+    public ResponseEntity<Region> findByIdRegion(@PathVariable Integer id) {
+        Region region = this.regionService.findByIdRegion(id);
+        
+        if (region != null) {
+            return ResponseEntity.ok(region);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @GetMapping
-    public CompletableFuture<ResponseEntity<List<Region>>> getAllRegions() {
-
-        CompletableFuture<List<Region>> regions = this.regionService.getAllRegion();
-
-        CompletableFuture<ResponseEntity<List<Region>>> responseFuture = regions.thenApply(regionList -> {
-            ResponseEntity<List<Region>> response;
-            if (regionList != null && !regionList.isEmpty()) {
-                response = ResponseEntity.ok(regionList);
-            } else {
-                response = ResponseEntity.notFound().build();
-            }
-            return response;
-        });
-
-        return responseFuture;
+    public ResponseEntity<List<Region>> getAllRegions() {
+        List<Region> regionList = this.regionService.getAllRegion();
+        
+        if (regionList != null && !regionList.isEmpty()) {
+            return ResponseEntity.ok(regionList);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     /**
@@ -84,21 +68,14 @@ public class RegionController {
      * @return ResponseEntity containing the region if found, or 404 if not found
      */
     @GetMapping("/name/{name}")
-    public CompletableFuture<ResponseEntity<Region>> findRegionByName(@PathVariable String name) {
-
-        CompletableFuture<Region> reg = this.regionService.findRegionByName(name);
-
-        CompletableFuture<ResponseEntity<Region>> responseFuture = reg.thenApply(region -> {
-            ResponseEntity<Region> response;
-            if (region != null) {
-                response = ResponseEntity.ok(region);
-            } else {
-                response = ResponseEntity.notFound().build();
-            }
-            return response;
-        });
-
-        return responseFuture;
+    public ResponseEntity<Region> findRegionByName(@PathVariable String name) {
+        Region region = this.regionService.findRegionByName(name);
+        
+        if (region != null) {
+            return ResponseEntity.ok(region);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     /**
@@ -110,17 +87,12 @@ public class RegionController {
      * @throws IllegalArgumentException if the region name is null or empty
      */
     @PostMapping
-    public CompletableFuture<ResponseEntity<?>> createRegion(@RequestBody Region region) {
-        try{
-            CompletableFuture<Region> createdRegionFuture = this.regionService.createRegion(region);
-
-            CompletableFuture<ResponseEntity<?>> responseFuture = createdRegionFuture.thenApply(createdRegion -> {
-                return ResponseEntity.ok(createdRegion);
-            });
-
-            return responseFuture;
+    public ResponseEntity<?> createRegion(@RequestBody Region region) {
+        try {
+            Region createdRegion = this.regionService.createRegion(region);
+            return ResponseEntity.ok(createdRegion);
         } catch (IllegalArgumentException e) {
-            return CompletableFuture.completedFuture(ResponseEntity.badRequest().body(e.getMessage()));
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
     
@@ -131,21 +103,14 @@ public class RegionController {
      * @return ResponseEntity containing the RegionWithDepartmentsDTO if found, or 404 if not found
      */
     @GetMapping("/departements/{id}")
-    public CompletableFuture<ResponseEntity<RegionWithDepartmentsDTO>> getDepartementsByRegion(@PathVariable Integer id) {
-       
-        CompletableFuture<RegionWithDepartmentsDTO> reg = this.regionService.getDepartementsByRegionId(id);
-
-        CompletableFuture<ResponseEntity<RegionWithDepartmentsDTO>> responseFuture = reg.thenApply(regionDTO -> {
-            ResponseEntity<RegionWithDepartmentsDTO> response;
-            if (regionDTO != null) {
-                response = ResponseEntity.ok(regionDTO);
-            } else {
-                response = ResponseEntity.notFound().build();
-            }
-            return response;
-        });
-
-        return responseFuture;
+    public ResponseEntity<RegionWithDepartmentsDTO> getDepartementsByRegion(@PathVariable Integer id) {
+        RegionWithDepartmentsDTO regionDTO = this.regionService.getDepartementsByRegionId(id);
+        
+        if (regionDTO != null) {
+            return ResponseEntity.ok(regionDTO);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 
 
@@ -156,16 +121,12 @@ public class RegionController {
      * @return ResponseEntity indicating the result of the deletion
      */
     @DeleteMapping("/{id}")
-    public CompletableFuture<ResponseEntity<?>> deleteRegion(@PathVariable Integer id) {
+    public ResponseEntity<?> deleteRegion(@PathVariable Integer id) {
         try {
-            CompletableFuture<Boolean> deleteFuture = this.regionService.deleteRegion(id);
-
-            CompletableFuture<ResponseEntity<?>> responseFuture = deleteFuture.thenApply(deleted -> {
-                return ResponseEntity.ok().build();
-            });
-            return responseFuture;
+            this.regionService.deleteRegion(id);
+            return ResponseEntity.ok().build();
         } catch (IllegalArgumentException e) {
-            return CompletableFuture.completedFuture(ResponseEntity.badRequest().body(e.getMessage()));
+            return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
 
