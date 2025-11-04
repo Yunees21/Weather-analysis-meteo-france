@@ -6,7 +6,6 @@ import project.meteo_sphere.model.entities.Station;
 import project.meteo_sphere.repositories.StationRepository;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 @Service
 public class StationService implements IStationService {
@@ -19,17 +18,17 @@ public class StationService implements IStationService {
 
 
     @Async
-    public CompletableFuture<Station> findByStationId(Integer id) {
+    public Station findByStationId(Integer id) {
         Station station = repository.findById(id).orElse(null);
 
-        return CompletableFuture.completedFuture(station);
+        return station;
     }
 
 
     @Async
-    public CompletableFuture<List<Station>> findAllStations() {
+    public List<Station> findAllStations() {
         List<Station> stations = repository.findAll();
 
-        return CompletableFuture.completedFuture(stations);
+        return stations;
     }
 }

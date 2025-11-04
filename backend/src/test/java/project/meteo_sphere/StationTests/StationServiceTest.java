@@ -12,7 +12,6 @@ import project.meteo_sphere.model.services.station.StationService;
 import project.meteo_sphere.repositories.StationRepository;
 
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
 
 @ExtendWith(MockitoExtension.class)
 public class StationServiceTest
@@ -34,9 +33,9 @@ public class StationServiceTest
 
         Mockito.when(repository.findById(3)).thenReturn(Optional.of(station));
 
-        CompletableFuture<Station> result = service.findByStationId(3);
+        Station result = service.findByStationId(3);
 
-        Assertions.assertEquals("BALAN", result.get().getNom());
+        Assertions.assertEquals("BALAN", result.getNom());
     }
 
 }
