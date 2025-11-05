@@ -1,5 +1,7 @@
 package project.meteo_sphere.model.services.departement;
 
+import java.util.List;
+
 import project.meteo_sphere.model.entities.Departement;
 
 /**
@@ -12,7 +14,14 @@ public interface IDepartementService {
      * 
      * @param id The Department identifier
      * 
-     * @returns A CompletableFuture containing the Department
+     * @returns The Department if found
      */
     Departement findByIdDepartment(Integer id);
+
+    /**
+     * Returns all Departements
+     * 
+     * @return A list containing all the Departements
+     */
+    List<Departement> getAllDepartements();
 }

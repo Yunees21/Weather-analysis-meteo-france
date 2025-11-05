@@ -1,8 +1,11 @@
 package project.meteo_sphere.controllers;
 
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
@@ -29,7 +32,7 @@ public class DepartementController {
     }
 
     /**
-     * Gets a region by its id
+     * Gets a departement by its id
      * 
      * @param id The id of the region
      * 
@@ -47,4 +50,20 @@ public class DepartementController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    /**
+     * Gets all departements 
+     * 
+     * @return A response containing a list of departements if found, or a 404 response if not
+     */
+    @GetMapping
+    public ResponseEntity<List<Departement>> getAllDepartements() {
+        List<Departement> departementList = this.departementService.getAllDepartements();
+        if (departementList != null && !departementList.isEmpty()) {
+            return ResponseEntity.ok(departementList);
+        } else { 
+            return ResponseEntity.notFound().build();
+        } 
+    }
+
 }

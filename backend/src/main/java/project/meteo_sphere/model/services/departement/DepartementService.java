@@ -1,5 +1,6 @@
 package project.meteo_sphere.model.services.departement;
 
+import java.util.List;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
@@ -30,5 +31,11 @@ public class DepartementService implements IDepartementService {
         Departement departement = departementRepository.findById(id).orElse(null);
         return departement;
     }
+
+    @Override
+    public List<Departement> getAllDepartements() {
+        List<Departement> departementList = this.departementRepository.findAll();
+        return departementList;
+    } 
     
 }
