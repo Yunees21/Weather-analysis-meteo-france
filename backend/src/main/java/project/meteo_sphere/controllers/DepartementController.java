@@ -1,7 +1,5 @@
 package project.meteo_sphere.controllers;
 
-import java.util.concurrent.CompletableFuture;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,23 +33,18 @@ public class DepartementController {
      * 
      * @param id The id of the region
      * 
-     * @return A response containing a departement if found, or a 404 response if not
+     * @return A response containing a departement if found, or a 404 response if
+     *         not
      */
     @GetMapping("/{id}")
-    public CompletableFuture<ResponseEntity<Departement>> findByIdDepartement(@PathVariable Integer id) {
+    public ResponseEntity<Departement> findByIdDepartement(@PathVariable Integer id) {
 
-        CompletableFuture<Departement> dep = this.departementService.findByIdDepartment(id);
+        Departement departement = this.departementService.findByIdDepartment(id);
 
-        CompletableFuture<ResponseEntity<Departement>> responseFuture = dep.thenApply(departement -> {
-            ResponseEntity<Departement> response;
-            if (departement != null) {
-                response = ResponseEntity.ok(departement);
-            } else {
-                response = ResponseEntity.notFound().build();
-            }
-            return response;
-        });
-
-        return responseFuture;
+        if (departement != null) {
+            return ResponseEntity.ok(departement);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
 }

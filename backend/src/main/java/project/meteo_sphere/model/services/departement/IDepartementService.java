@@ -1,7 +1,5 @@
 package project.meteo_sphere.model.services.departement;
 
-import java.util.concurrent.CompletableFuture;
-
 import project.meteo_sphere.model.entities.Departement;
 
 /**
@@ -16,5 +14,5 @@ public interface IDepartementService {
      * 
      * @returns A CompletableFuture containing the Department
      */
-    CompletableFuture<Departement> findByIdDepartment(Integer id);
+    Departement findByIdDepartment(Integer id);
 }

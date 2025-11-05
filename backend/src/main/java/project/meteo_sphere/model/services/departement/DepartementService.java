@@ -1,7 +1,5 @@
 package project.meteo_sphere.model.services.departement;
 
-import java.util.concurrent.CompletableFuture;
-
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
@@ -28,9 +26,9 @@ public class DepartementService implements IDepartementService {
 
     @Async
     @Override
-    public CompletableFuture<Departement> findByIdDepartment(Integer id) {
+    public Departement findByIdDepartment(Integer id) {
         Departement departement = departementRepository.findById(id).orElse(null);
-        return CompletableFuture.completedFuture(departement);
+        return departement;
     }
     
 }
