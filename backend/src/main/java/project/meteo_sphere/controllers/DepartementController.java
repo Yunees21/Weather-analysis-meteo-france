@@ -1,4 +1,4 @@
-package project.meteo_sphere.Controllers;
+package project.meteo_sphere.controllers;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import project.meteo_sphere.Model.Entities.Departement;
+import project.meteo_sphere.model.entities.Departement;
 import project.meteo_sphere.model.services.departement.IDepartementService;
 
 /**
