@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
 
@@ -41,6 +40,10 @@ services:
       SPRING_DATASOURCE_PASSWORD: meteosphere2
       SPRING_REDIS_HOST: redis
       SPRING_REDIS_PORT: 6379
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,mappings"
+      MANAGEMENT_ENDPOINT_HEALTH_SHOW-DETAILS: "always"
+
+      
     ports:
       - "8080:8080"
     networks:
@@ -48,7 +51,9 @@ services:
 
   frontend:
     container_name: Angular
-    image: nginx:alpine
+    build:
+      context: ./frontend
+      dockerfile: DockerFile
     depends_on:
       - backend
     ports:
@@ -60,6 +65,9 @@ services:
   etl:
     container_name: ETL
     image: python:3.11-slim
+    build:
+      context: ./etl
+      dockerfile: DockerFile
     depends_on:
       - postgres
     environment:

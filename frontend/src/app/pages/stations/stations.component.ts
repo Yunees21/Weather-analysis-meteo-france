@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component , OnInit} from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-stations',
   standalone: true,
-  template: `<h2>Stations</h2>`,
-  styles: [`h2 { text-align: center; margin-top: 2rem; }`]
+  imports: [CommonModule,RouterModule], 
+  templateUrl: './stations.component.html',
+  styleUrls: ['./stations.component.scss']
 })
-export class StationsComponent {}
+export class StationsComponent  {
+  
+}

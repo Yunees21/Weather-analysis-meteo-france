@@ -1,11 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { NavbarComponent } from './layout/navbar/navbar.component';
+import { Header } from './pages/header/header';
+import { Footer } from './pages/footer/footer';
+import { FranceMap } from './pages/france-map/france-map';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { Router, NavigationEnd } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+import { Api } from './services/api';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NavbarComponent],
+  imports: [
+    RouterModule,
+    Header,
+    Footer,
+    HttpClientModule
+  ],
+  providers: [Api],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })

@@ -1,0 +1,46 @@
+<main class="dashboard">
+  <h1>Tableau de bord MeteoSphere</h1>
+
+  
+  <section class="summary">
+    <div class="card">🌡️ Température moyenne : {{ temperatureMoyenne }}°C</div>
+    <div class="card">💧 Humidité moyenne : {{ humiditeMoyenne }}%</div>
+    <div class="card">🌬️ Vent moyen : {{ ventMoyen }} km/h</div>
+  </section>
+
+  
+  <section class="observations">
+    <h2>Observations par station</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Station</th>
+          <th>Température (°C)</th>
+          <th>Humidité (%)</th>
+          <th>Vent (km/h)</th>
+          <th>Ensoleillement (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let station of stations">
+          <td>{{ station.nom }}</td>
+          <td>{{ station.temperature }}</td>
+          <td>{{ station.humidite }}</td>
+          <td>{{ station.vent }}</td>
+          <td>{{ station.ensoleillement }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+ 
+  <section class="alerts">
+    <h2>Observations / Alertes</h2>
+    <ul>
+      <li>☀️ Beau temps prévu pour Lyon et Marseille</li>
+      <li>🌧️ Pluie légère attendue à Dijon</li>
+      <li>💨 Vent fort à Dunkerque</li>
+      <li>🌫️ Brume possible à Paris tôt le matin</li>
+    </ul>
+  </section>
+</main>
