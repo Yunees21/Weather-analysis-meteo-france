@@ -8,7 +8,7 @@ import { Router, NavigationEnd } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { Api } from './services/api';
+import { ApiService } from './services/api-service/api-service';
 
 @Component({
   selector: 'app-root',
@@ -19,7 +19,7 @@ import { Api } from './services/api';
     Footer,
     HttpClientModule
   ],
-  providers: [Api],
+  providers: [ApiService],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })

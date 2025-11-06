@@ -4,7 +4,9 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Station } from '../../models/station/station.model';
 import { Observation } from '../../models/observation/observation.model';
-import { Api } from '../../services/api';
+
+import { ApiService } from '../../services/api-service/api-service';
+
 import { forkJoin } from 'rxjs';
 
 interface TempStats {
@@ -28,7 +30,7 @@ export class StationsList implements OnInit {
   displayedCount = 4;  // afficher seulement 4 au départ
   searchTerm = '';     // barre de recherche
 
-  constructor(private api: Api, private cd: ChangeDetectorRef) {}
+  constructor(private api: ApiService, private cd: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.api.getAllStations().subscribe({
