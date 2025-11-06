@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { Api } from '../../services/api';
+import { ApiService } from '../../services/api-service/api-service';
 import { Observation } from '../../models/observation/observation.model';
 import { Station } from '../../models/station/station.model';
 import { FormsModule } from '@angular/forms';
@@ -43,7 +43,7 @@ export class ObservationsStations implements OnInit {
   windMetrics: Metric[] = [];
   otherMetrics: Metric[] = [];
 
-  constructor(private route: ActivatedRoute, private api: Api) {}
+  constructor(private route: ActivatedRoute, private api: ApiService) {}
 
   ngOnInit(): void {
     const idStation = Number(this.route.snapshot.paramMap.get('id'));

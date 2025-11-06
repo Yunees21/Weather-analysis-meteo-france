@@ -63,3 +63,34 @@ input {
   color: #4b6cb7;
   text-decoration: none;
 }
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 5px;
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  z-index: 1000;
+  animation: fadein 0.3s, fadeout 0.5s 2.5s;
+}
+
+.toast.success {
+  background-color: #4caf50; /* vert pour succès */
+}
+
+.toast.error {
+  background-color: #f44336; /* rouge pour erreur */
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeout {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-20px); }
+}
