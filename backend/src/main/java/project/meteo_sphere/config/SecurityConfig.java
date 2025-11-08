@@ -23,7 +23,12 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/**").permitAll()        // login & register
+                .requestMatchers(
+                    "/auth/**",
+                    "/v3/api-docs/**",
+                    "/swagger-ui/**",
+                    "/swagger-ui.html"
+                ).permitAll()        // login & register
                 .requestMatchers("/utilisateurs/**").hasAuthority("ADMIN")  // ADMIN only
                 .anyRequest().authenticated()                   // autre routes → token required
             )
