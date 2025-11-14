@@ -3,7 +3,11 @@
 Application de visualisation des données météorologiques et climatiques de Météo France
 
 ## Services
-
+- Springboot
+- Angular
+- PostgresSQL
+- Redis
+- ETL (python)
 
 ## Prérequis
 
@@ -43,6 +47,27 @@ docker-compose restart <service>
 # Rebuild et relancer après des modifications
 docker-compose up -d --build
 ```
+## Variables d'environnement
+
+### Chiffrement
+Ouvrir Git Bash :
+
+```bash
+openssl enc -aes-256-cbc -salt -in .env -out .env.enc
+````
+
+* Saisir un mot de passe pour protéger le fichier.
+
+### Déchiffrement
+
+Pour récupérer le fichier original :
+
+```bash
+openssl enc -aes-256-cbc -d -in .env.enc -out .env
+```
+
+* Saisir le même mot de passe utilisé pour le chiffrement.
+
 
 ### Wiki
 - [Accéder au wiki GitLab](https://gitlabvigan.iem/m1projettutore2025-2026-groupe2/meteo-sphere/-/wikis/home)
