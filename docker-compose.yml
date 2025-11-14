@@ -10,7 +10,7 @@ services:
       POSTGRES_DB: meteo-sphere
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
       - "5432:5432"
     networks:
@@ -41,9 +41,8 @@ services:
       SPRING_REDIS_HOST: redis
       SPRING_REDIS_PORT: 6379
       MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,mappings"
-      MANAGEMENT_ENDPOINT_HEALTH_SHOW-DETAILS: "always"
-
-      
+      MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS: "always"
+      FRONTEND_URL: http://meteo-sphere.local
     ports:
       - "8080:8080"
     networks:
@@ -57,25 +56,26 @@ services:
     depends_on:
       - backend
     ports:
-      - "80:80"
+      - "80:80"   
     networks:
       - frontend
       - backend
 
+
   etl:
     container_name: ETL
-    image: python:3.11-slim
     build:
       context: ./etl
       dockerfile: DockerFile
+    image: python:3.11-slim
     depends_on:
       - postgres
     environment:
       DATABASE_URL: postgresql://admin:meteosphere2@postgres:5432/meteo-sphere
     volumes:
       - ./etl:/app
-    working_dir:  /app
-    command:  tail -f /dev/null
+    working_dir: /app
+    command: tail -f /dev/null
     ports:
       - "5000:5000"
     networks:
