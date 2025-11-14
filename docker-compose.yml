@@ -81,16 +81,6 @@ services:
     networks:
       - backend
 
-  prometheus:
-    container_name: Prometheus
-    image: prom/prometheus:latest
-    volumes:
-      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-    ports:
-      - "9090:9090"
-    networks:
-      - backend
-
 volumes:
   pgdata:
   redis-data:
