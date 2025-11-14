@@ -1,184 +1,120 @@
 # Guide de contribution
 
-Ce document établit les conventions et bonnes pratiques à suivre pour le projet.
+Ce document définit les conventions et bonnes pratiques à suivre pour le projet.
 
 ## Table des matières
 
-- [Convention de nommage des branches](#convention-de-nommage-des-branches)
-- [Conventions Python](#conventions-python)
-- [Conventions Java](#conventions-java)
-- [Workflow Git](#workflow-git)
+1. [Convention de nommage des branches](#convention-de-nommage-des-branches)
+2. [Conventions Python](#conventions-python)
+3. [Conventions Java](#conventions-java)
+4. [Conventions Go](#conventions-go)
+5. [Conventions JavaScript](#conventions-javascript)
+6. [Workflow Git](#workflow-git)
 
+---
 
 ## Convention de nommage des branches
 
-Les branches doivent suivre le format suivant :
+**Format :**
 
 ```
 <domaine>/<fonctionnalité>
 ```
 
-### Exemple
+| Domaine   | Exemple de branche                      |
+| --------- | --------------------------------------- |
+| back-end  | `back-end/authentification-utilisateur` |
+| front-end | `front-end/tableau-bord-admin`          |
+| devops    | `devops/pipeline-deploiement`           |
+| etl       | `etl/extraction-donnees-clients`        |
+| bdd       | `bdd/migration-schema`                  |
+| qualite   | `qualite/test-automatisation`           |
 
-- back-end
-- front-end
-- devops
-- qualite
-- etl
-- bdd
+**Règles :**
 
+* Minuscules uniquement
+* Séparer les mots par des tirets (`-`)
+* Fonctionnalité en français
 
-### Exemples de branches
-
-```
-back-end/authentification-utilisateur
-front-end/tableau-bord-admin
-devops/pipeline-deploiement
-etl/extraction-donnees-clients
-bdd/migration-schema
-```
-
-### Règles de nommage des branches
-
-- Utiliser uniquement des minuscules
-- Séparer les mots par des tirets (`-`)
-- Utiliser le français pour la fonctionnalité
+---
 
 ## Conventions Python
 
-Le code Python suit la [PEP 8](https://pep8.org/) avec des noms en **français**.
+| Élément    | Casse        | Langue / Remarques                            |
+| ---------- | ------------ | --------------------------------------------- |
+| Fichiers   | `snake_case` | Français pour la donnée métier, anglais sinon |
+| Variables  | `snake_case` | Français pour la donnée métier, anglais sinon |
+| Fonctions  | `snake_case` | Français pour la donnée métier, anglais sinon |
+| Classes    | `PascalCase` | Français pour la donnée métier, anglais sinon |
+| Constantes | `ALL_CAPS`   | Français pour la donnée métier, anglais sinon |
 
-### Fichiers et modules
-
-- Utiliser des minuscules avec des underscores (`snake_case`)
-- Noms descriptifs et en français quand c'est en rapport avec les données sinon anglais
-
-
-### Variables et fonctions
-
-- Utiliser `snake_case` (minuscules avec underscores)
-- Noms en  français quand c'est en rapport avec les données sinon anglais et explicites
-
-
-### Classes
-
-- Utiliser `PascalCase` (première lettre de chaque mot en majuscule)
-- Noms en  français quand c'est en rapport avec les données sinon anglais et explicites
-
-
-### Constantes
-
-- Utiliser des MAJUSCULES avec underscores
-- Noms en français quand c'est en rapport avec les données sinon anglais et explicites
-
-
-### Exemple complet Python
-
-```python
-ROLE_ADMINISTRATEUR = "admin"
-ROLE_UTILISATEUR = "user"
-
-class Utilisateur:
-
-    def __init__(self, nom: str, email: str, age: int):
-        self.nom = nom
-        self.email = email
-        self.age = age
-        self.mot_de_passe = None
-    
-def creer_nouvel_utilisateur(nom: str, email: str) -> Utilisateur:
-    pass
-
-def calculer_age_moyen(liste_utilisateurs: List[Utilisateur]) -> float:
-    total_ages = sum(u.age for u in liste_utilisateurs)
-    return total_ages / len(liste_utilisateurs)
-```
+---
 
 ## Conventions Java
 
-Le code Java suit les conventions standard avec des noms en **français**.
+| Élément    | Casse        | Langue / Remarques                            |
+| ---------- | ------------ | --------------------------------------------- |
+| Fichiers   | `PascalCase` | Nom du fichier = Nom de la classe             |
+| Packages   | minuscules   | Séparés par des points                        |
+| Variables  | `camelCase`  | Français pour la donnée métier, anglais sinon |
+| Méthodes   | `camelCase`  | Français pour la donnée métier, anglais sinon |
+| Classes    | `PascalCase` | Français pour la donnée métier, anglais sinon |
+| Interfaces | `PascalCase` | Peut commencer par `I`                        |
 
-### Fichiers et packages
+---
 
-- Nom de fichier = Nom de la classe (PascalCase)
-- Packages en minuscules avec points
+## Conventions Go
 
-### Variables et méthodes
+| Élément              | Casse                      | Langue / Remarques                            |
+| -------------------- | -------------------------- | --------------------------------------------- |
+| Fichiers             | minuscules                 | Pas d’underscore, nom court et descriptif     |
+| Packages             | minuscules                 | Anglais sauf donnée métier                    |
+| Variables            | `camelCase`                | Français pour la donnée métier, anglais sinon |
+| Fonctions            | `camelCase`                | Exportées : `PascalCase`                      |
+| Structs / Interfaces | `PascalCase`               | Français pour la donnée métier, anglais sinon |
+| Constantes           | `PascalCase` ou `ALL_CAPS` | Anglais sauf donnée métier                    |
 
-- Utiliser `camelCase` (première lettre en minuscule)
-- Noms en  français quand c'est en rapport avec les données sinon anglais et explicites
+---
 
+## Conventions JavaScript
 
-### Classes et interfaces
+| Élément    | Casse                  | Langue / Remarques                            |
+| ---------- | ---------------------- | --------------------------------------------- |
+| Fichiers   | `kebab-case`           | Modules en anglais sauf logique métier        |
+| Variables  | `camelCase`            | Français pour la donnée métier, anglais sinon |
+| Fonctions  | `camelCase`            | Français pour la donnée métier, anglais sinon |
+| Classes    | `PascalCase`           | Français pour la donnée métier, anglais sinon |
+| Constantes | `SCREAMING_SNAKE_CASE` | Français pour la donnée métier, anglais sinon |
 
-- Utiliser `PascalCase`
-- Noms en  français quand c'est en rapport avec les données sinon anglais et explicites
-- Interfaces peuvent commencer par `I`
-
-
-### Exemple complet Java
-
-```java
-package com.entreprise.gestion.utilisateurs;
-import java.util.List;
-
-public class ServiceUtilisateurs {
-    
-    public static final String ROLE_ADMINISTRATEUR = "admin";
-    public static final String ROLE_UTILISATEUR = "user";
-    private static final int LONGUEUR_MINIMALE_MOT_DE_PASSE = 8;
-
-    private RepositoireUtilisateurs repositoire;
-    private String configurationChemin;
-    
-
-    public ServiceUtilisateurs(RepositoireUtilisateurs repositoire) {
-        this.repositoire = repositoire;
-    }
-    
-    public Utilisateur creerUtilisateur(String nom, String email) {
-        Utilisateur nouvelUtilisateur = new Utilisateur();
-        nouvelUtilisateur.setNom(nom);
-        nouvelUtilisateur.setEmail(email);
-        return repositoire.sauvegarder(nouvelUtilisateur);
-    }
-    
-    private boolean verifierMotDePasse(String motDePasse) {
-        return motDePasse != null && 
-               motDePasse.length() >= LONGUEUR_MINIMALE_MOT_DE_PASSE;
-    }
-
-    public double calculerAgeMoyen(List<Utilisateur> listeUtilisateurs) {
-        return listeUtilisateurs.stream()
-            .mapToInt(Utilisateur::getAge)
-            .average()
-            .orElse(0.0);
-    }
-}
-```
+---
 
 ## Workflow Git
 
-### Commits
+### Messages de commit
 
-- Messages de commit en français
-- Format : `<type>(<composant>): <description courte>`
+**Format :**
 
-Types de commits :
-- `feat(composant)` : Nouvelle fonctionnalité
-- `fix(composant)` : Correction de bug
-- `docs(composant)` : Documentation
-- `style(composant)` : Formatage, ponctuation
-- `refactor(composant)` : Refactorisation du code
-- `test(composant)` : Ajout ou modification de tests
-- `chore(composant)` : Tâches de maintenance
+```
+<type>(<composant>): <description courte>
+```
 
-Exemples :
+| Type     | Utilisation                    |
+| -------- | ------------------------------ |
+| feat     | Nouvelle fonctionnalité        |
+| fix      | Correction de bug              |
+| docs     | Documentation                  |
+| style    | Formatage, ponctuation         |
+| refactor | Refactorisation du code        |
+| test     | Ajout ou modification de tests |
+| chore    | Tâches de maintenance          |
+
+**Exemples :**
+
 ```
 feat(user): ajout de l'authentification par email
-fix(tva): correction du calcul de la TVA
+fix(stats): correction du calcul de la canicule
 docs(infra): mise à jour du guide d'installation
 refactor(user): optimisation de la requête utilisateurs
-test(commande): ajout des tests pour le service commandes
+test(region): ajout des tests pour le service région
+chore(ci): mise à jour du pipeline CI/CD
 ```
-
