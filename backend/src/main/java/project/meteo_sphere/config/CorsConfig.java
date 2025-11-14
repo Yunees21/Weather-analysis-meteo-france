@@ -5,18 +5,18 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
-
 import java.util.List;
 
 @Configuration
 public class CorsConfig {
-
     @Bean
     public CorsFilter corsFilter() {
         CorsConfiguration config = new CorsConfiguration();
 
-        // Autoriser tous les localhost (port dynamique)
-        config.setAllowedOriginPatterns(List.of("http://localhost:[*]"));
+        config.setAllowedOriginPatterns(List.of(
+            "http://meteo-sphere.local:*",
+            "http://localhost:*"
+        ));
 
         config.setAllowCredentials(true);
         config.setAllowedHeaders(List.of("*"));

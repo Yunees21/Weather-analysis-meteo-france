@@ -1,34 +1,26 @@
-# Étape 1 : build Angular
 FROM node:20-alpine AS builder
 WORKDIR /app
-
-# Copier les fichiers package.json et package-lock.json
 COPY package*.json ./
-
-# Installer les dépendances
-
 RUN npm install --legacy-peer-deps --silent
-
-
-# Copier tout le code source
 COPY . .
-
-# Build Angular
 RUN npm run build -- --configuration=production
 
-# Étape 2 : image Nginx
-FROM nginx:stable-alpine
+FROM httpd:2.4-alpine
 
-# Supprimer la page par défaut d’Nginx
-RUN rm -rf /usr/share/nginx/html/*
+RUN sed -i '/LoadModule rewrite_module/s/^#//g' /usr/local/apache2/conf/httpd.conf
+RUN sed -i '/LoadModule deflate_module/s/^#//g' /usr/local/apache2/conf/httpd.conf
+RUN sed -i '/LoadModule expires_module/s/^#//g' /usr/local/apache2/conf/httpd.conf
 
-# Copier le build Angular (adapter selon angular.json)
+RUN mkdir -p /usr/local/apache2/conf/sites-enabled
 
-COPY --from=builder /app/dist/meteo-sphere/browser/ /usr/share/nginx/html
+COPY httpd.conf /usr/local/apache2/conf/sites-enabled/000-default.conf
+
+RUN echo "IncludeOptional conf/sites-enabled/*.conf" >> /usr/local/apache2/conf/httpd.conf
 
 
-# Copier la config Nginx pour Angular Router
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/dist/meteo-sphere/browser/ /usr/local/apache2/htdocs/
+
 
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+
+CMD ["httpd", "-D", "FOREGROUND"]
