@@ -77,3 +77,9 @@ CREATE TABLE UTILISATEUR (
     mot_de_passe VARCHAR(255),
     role_utilisateur VARCHAR(42)
 );
+
+ CREATE TABLE TOKEN (
+    id SERIAL PRIMARY KEY,
+    token VARCHAR(255) UNIQUE,
+    revoked BOOLEAN
+);

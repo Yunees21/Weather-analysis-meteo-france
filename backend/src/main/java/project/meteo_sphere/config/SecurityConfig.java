@@ -29,6 +29,7 @@ public class SecurityConfig {
                     "/swagger-ui/**",
                     "/swagger-ui.html"
                 ).permitAll()        // login & register
+                .requestMatchers("/utilisateurs/me").authenticated()
                 .requestMatchers("/utilisateurs/**").hasAuthority("ADMIN")  // ADMIN only
                 .anyRequest().authenticated()                   // autre routes → token required
             )

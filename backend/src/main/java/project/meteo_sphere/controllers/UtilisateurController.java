@@ -2,6 +2,7 @@
 package project.meteo_sphere.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import project.meteo_sphere.model.entities.Utilisateur;
@@ -57,4 +58,18 @@ public class UtilisateurController {
         utilisateurService.deleteUtilisateur(id);
         return "Utilisateur supprimé avec succès (ID : " + id + ")";
     }
+
+    @GetMapping("/me")
+    public Utilisateur getMe(Authentication authentication) {
+        String mail = authentication.getName();
+        return utilisateurService.getUtilisateurByMail(mail);
+    }
+
+    @PutMapping("/me")
+    public Utilisateur updateMe(@RequestBody Utilisateur utilisateur, Authentication authentication) {
+        String mail = authentication.getName(); 
+        Utilisateur existing = utilisateurService.getUtilisateurByMail(mail);
+        return utilisateurService.updateUtilisateur(existing.getIdUtilisateur(), utilisateur);
+    }
+
 }

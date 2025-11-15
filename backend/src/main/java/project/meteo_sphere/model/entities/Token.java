@@ -9,6 +9,7 @@ import lombok.*;
  * - 'revoked' indicates if the token has been invalidated (logout)
  */
 @Entity
+@Table(name = "token")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Token {
 

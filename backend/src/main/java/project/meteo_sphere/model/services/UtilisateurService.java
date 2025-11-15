@@ -10,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 import project.meteo_sphere.model.entities.Utilisateur;
 import project.meteo_sphere.repositories.UtilisateurRepository;
 
-
 /**
  * Service contenant la logique métier liée aux utilisateurs.
  * Sert d’intermédiaire entre le contrôleur et le repository.
@@ -33,12 +32,10 @@ public class UtilisateurService {
         return utilisateurRepository.save(utilisateur);
     }
 
-
     // Retourne tous les utilisateurs
     public List<Utilisateur> getAllUtilisateurs() {
         return utilisateurRepository.findAll();
     }
-
 
     // Récupère un utilisateur par son ID
     public Utilisateur getUtilisateurById(Integer id) {
@@ -46,13 +43,11 @@ public class UtilisateurService {
                 .orElseThrow(() -> new IllegalArgumentException("Utilisateur non trouvé avec ID : " + id));
     }
 
-
     // Récupère un utilisateur par son mail
     public Utilisateur getUtilisateurByMail(String mail) {
         return utilisateurRepository.findByMail(mail)
                 .orElseThrow(() -> new IllegalArgumentException("Utilisateur non trouvé avec le mail : " + mail));
     }
-
 
     // Met à jour les infos d’un utilisateur existant
     public Utilisateur updateUtilisateur(Integer id, Utilisateur utilisateur) {
@@ -61,11 +56,12 @@ public class UtilisateurService {
 
         existing.setNom(utilisateur.getNom());
         existing.setPrenom(utilisateur.getPrenom());
-        existing.setMotDePasse(utilisateur.getMotDePasse());
+        if (utilisateur.getMotDePasse() != null && !utilisateur.getMotDePasse().isEmpty()) {
+            existing.setMotDePasse(passwordEncoder.encode(utilisateur.getMotDePasse()));
+        }
 
         return utilisateurRepository.save(existing);
     }
-
 
     // Supprime un utilisateur par son ID
     public void deleteUtilisateur(Integer id) {
@@ -75,4 +71,3 @@ public class UtilisateurService {
         utilisateurRepository.deleteById(id);
     }
 }
-
