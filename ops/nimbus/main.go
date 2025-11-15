@@ -7,21 +7,22 @@ import (
 	"context"
 	"log"
 	"net/http"
+	"os"
+	"time"
+
 	"nimbus/docker"
 	"nimbus/metrics"
 	"nimbus/postgres"
-	"time"
 
 	"github.com/gorilla/websocket"
+	"github.com/joho/godotenv"
 	"github.com/labstack/echo/v4"
 )
 
 // upgrader defines the WebSocket upgrade policy used throughout the service.
 // CheckOrigin is intentionally permissive to allow connections
 var upgrader = websocket.Upgrader{
-	CheckOrigin: func(r *http.Request) bool {
-		return true
-	},
+	CheckOrigin: func(r *http.Request) bool { return true },
 }
 
 // main initializes the monitoring server, configures all API routes,
@@ -33,6 +34,20 @@ var upgrader = websocket.Upgrader{
 //   - Docker container state streaming
 //   - HTTP endpoints for container lifecycle actions
 func main() {
+	// ----------------- Load .env -----------------
+	if err := godotenv.Load("../../.env"); err != nil {
+		log.Println("No .env file found, using environment variables")
+	}
+
+	pgURL := os.Getenv("DATABASE_URL_GO")
+	if pgURL == "" {
+		log.Fatal("DATABASE_URL not set in environment")
+	}
+	port := os.Getenv("PORT_GO")
+	if port == "" {
+		log.Fatal("PORT_GO not set in environment")
+	}
+
 	e := echo.New()
 	e.Static("/", "static")
 
@@ -41,10 +56,9 @@ func main() {
 	})
 
 	// ----------------- PostgreSQL connection -----------------
-
 	go func() {
 		for {
-			if err := postgres.InitDB("postgres://admin:meteosphere2@localhost:5432/meteo-sphere"); err != nil {
+			if err := postgres.InitDB(pgURL); err != nil {
 				log.Println("PostgreSQL not ready, retrying in 5s:", err)
 				time.Sleep(5 * time.Second)
 				continue
@@ -62,8 +76,6 @@ func main() {
 	defer dockerClient.Close()
 
 	// ----------------- PostgreSQL WebSocket Endpoints -----------------
-	// These endpoints stream real-time PostgreSQL monitoring metrics.
-
 	e.GET("/ws/db/active-connection", postgresWebSocket(postgres.GetActiveConnections))
 	e.GET("/ws/db/blocking-locks", postgresWebSocket(postgres.GetBlockingLocks))
 	e.GET("/ws/db/database-transactions", postgresWebSocket(postgres.GetDatabaseTransactions))
@@ -71,9 +83,6 @@ func main() {
 	e.GET("/ws/db/index-activity", postgresWebSocket(postgres.GetIndexActivities))
 
 	// ----------------- System Metrics WebSocket -----------------
-	// /metrics WebSocket endpoint streams live system metrics
-	// (CPU, memory, disk, processes) at a fixed interval.
-
 	e.GET("/metrics", func(c echo.Context) error {
 		ws, err := upgrader.Upgrade(c.Response(), c.Request(), nil)
 		if err != nil {
@@ -100,8 +109,6 @@ func main() {
 	})
 
 	// ----------------- Docker WebSocket -----------------
-	// /ws/docker/status streams Docker container states in real time.
-
 	e.GET("/ws/docker/status", func(c echo.Context) error {
 		ws, err := upgrader.Upgrade(c.Response(), c.Request(), nil)
 		if err != nil {
@@ -131,13 +138,10 @@ func main() {
 	})
 
 	// ----------------- Docker Management Endpoints -----------------
-	// Provides HTTP interfaces for container lifecycle actions.
-
 	e.POST("/restart", dockerAction(docker.RestartContainer, dockerClient))
 	e.POST("/start", dockerAction(docker.StartContainer, dockerClient))
 	e.POST("/stop", dockerAction(docker.StopContainer, dockerClient))
 
-	// Returns the current status of all Docker containers
 	e.GET("/status", func(c echo.Context) error {
 		containersStatus, err := docker.GetContainersStatus(c.Request().Context(), dockerClient)
 		if err != nil {
@@ -151,18 +155,12 @@ func main() {
 		})
 	})
 
-	log.Println("Server started on port 9812...")
-	e.Logger.Fatal(e.Start(":9812"))
+	log.Printf("Server started on port %s...\n", port)
+	e.Logger.Fatal(e.Start(":" + port))
 }
 
 // postgresWebSocket creates a WebSocket handler that periodically executes the
 // provided getter function and streams its output as JSON.
-//
-// The getter function must return a slice ([]T) representing PostgreSQL
-// metrics: locks, transactions, table activity, index usage, etc.
-//
-// The handler terminates only when the WebSocket connection closes or
-// serialization fails.
 func postgresWebSocket[T any](getter func() ([]T, error)) echo.HandlerFunc {
 	return func(c echo.Context) error {
 		ws, err := upgrader.Upgrade(c.Response(), c.Request(), nil)
@@ -173,7 +171,6 @@ func postgresWebSocket[T any](getter func() ([]T, error)) echo.HandlerFunc {
 		defer ws.Close()
 
 		for {
-			// Utilise la fonction IsConnected() exportée pour vérifier la connexion
 			if !postgres.IsConnected() {
 				ws.WriteJSON(map[string]string{"error": "PostgreSQL not connected"})
 				time.Sleep(3 * time.Second)
@@ -199,20 +196,10 @@ func postgresWebSocket[T any](getter func() ([]T, error)) echo.HandlerFunc {
 
 // dockerAction provides a reusable HTTP handler for Docker lifecycle
 // operations such as starting, stopping, or restarting a container.
-//
-// Parameters:
-//   - action: the Docker client function to invoke
-//   - client: the shared Docker client instance
-//
-// Request:
-//   - Form field "containerID" (required)
-//
-// Responses:
-//   - 200 OK: operation succeeded
-//   - 400 Bad Request: missing parameters
-//   - 500 Internal Server Error: Docker client failure
 func dockerAction(
-	action func(ctx context.Context, client docker.Client, containerID string) error, client docker.Client) echo.HandlerFunc {
+	action func(ctx context.Context, client docker.Client, containerID string) error,
+	client docker.Client,
+) echo.HandlerFunc {
 	return func(c echo.Context) error {
 		containerID := c.FormValue("containerID")
 		if containerID == "" {
