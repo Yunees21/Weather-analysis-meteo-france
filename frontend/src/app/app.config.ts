@@ -1,6 +1,8 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
+import { importProvidersFrom } from '@angular/core';
 
 import { routes } from './app.routes';
 
@@ -10,7 +12,8 @@ import { AuthService } from './services/auth-service/auth-service';
 export const appConfig: ApplicationConfig = {
   providers: [
     AuthService,
-    provideHttpClient(withInterceptorsFromDi()), // permet aux interceptors d’être pris en compte
+    importProvidersFrom(HttpClientModule),   // 🟢 Indispensable !!
+    provideHttpClient(withInterceptorsFromDi()),
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     provideRouter(routes)
   ]
