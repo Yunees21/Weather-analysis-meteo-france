@@ -1,6 +1,5 @@
 package project.meteo_sphere.UtilisateurTests;
 
-import java.lang.StackWalker.Option;
 import java.util.List;
 import java.util.Optional;
 
@@ -180,5 +179,25 @@ public class UtilisateurServiceTest {
         Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> {
             utilisateurService.updateUtilisateur(2, updated);
         });
+    }
+
+    @Test
+    void testDeleteUtilisateur() {
+        Mockito.when(utilisateurRepository.existsById(1)).thenReturn(true);
+
+        utilisateurService.deleteUtilisateur(1);
+
+        Mockito.verify(utilisateurRepository).deleteById(1);
+    }
+
+    @Test
+    void testDeleteUtilisateurNotFound() {
+        Mockito.when(utilisateurRepository.existsById(1)).thenReturn(false);
+    
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            utilisateurService.deleteUtilisateur(1);
+        });
+
+        Mockito.verify(utilisateurRepository, Mockito.never()).deleteById(1);
     }
 }
