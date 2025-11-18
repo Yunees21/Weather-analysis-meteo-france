@@ -29,6 +29,42 @@ public class UtilisateurServiceTest {
     private UtilisateurService utilisateurService;
 
     @Test
+    void testAddUtilisateur() {
+
+        Utilisateur utilisateur1 = new Utilisateur();
+        utilisateur1.setIdUtilisateur(1);
+        utilisateur1.setPrenom("John");
+        utilisateur1.setNom("Doe");
+        utilisateur1.setMail("john.doe@mail.test");
+        utilisateur1.setMotDePasse("trustN01");
+        utilisateur1.setRoleUtilisateur("ADMIN");
+
+        Utilisateur utilisateur2 = new Utilisateur();
+        utilisateur2.setIdUtilisateur(2);
+        utilisateur2.setPrenom("Jane");
+        utilisateur2.setNom("Doe");
+        utilisateur2.setMail("jane.doe@mail.test");
+        utilisateur2.setMotDePasse("trustN01");
+        utilisateur2.setRoleUtilisateur("ADMIN");
+
+        Mockito.when(utilisateurRepository.existsByMail("john.doe@mail.test")).thenReturn(false);
+        Mockito.when(utilisateurRepository.existsByMail("jane.doe@mail.test")).thenReturn(true);
+
+        Mockito.when(passwordEncoder.encode("trustN01")).thenReturn("ENCODED");
+
+        Mockito.when(utilisateurRepository.save(utilisateur1)).thenReturn(utilisateur1);
+    
+        Utilisateur result = utilisateurService.addUtilisateur(utilisateur1);
+        
+        Assertions.assertEquals("john.doe@mail.test", result.getMail());
+        Assertions.assertEquals("ENCODED", result.getMotDePasse());
+        Mockito.verify(utilisateurRepository).existsByMail("john.doe@mail.test");
+        Mockito.verify(utilisateurRepository).save(utilisateur1);
+
+        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> {utilisateurService.addUtilisateur(utilisateur2);});
+    }
+
+    @Test
     void testGetUtilisateurById() throws Exception {
         Utilisateur utilisateur = new Utilisateur();
         utilisateur.setIdUtilisateur(1);
