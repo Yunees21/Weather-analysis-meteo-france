@@ -7,6 +7,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../services/auth-service/auth-service';
 
 
 @Component({
@@ -22,9 +23,11 @@ import { FormsModule } from '@angular/forms';
 export class Header {
 
     menuOpen = false;
-  searchQuery = '';
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    public auth: AuthService      
+  ) {}
 
   navigateTo(path: string): void {
     this.router.navigate([path]);
@@ -33,15 +36,5 @@ export class Header {
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
-  }
-
-  onSearch(): void {
-    if (this.searchQuery.trim()) {
-      // Exemple : naviguer vers une page de recherche ou filtrer les stations
-      this.router.navigate([''], { queryParams: { q: this.searchQuery } });
-      this.router.navigate(['/liststations'], { queryParams: { q: this.searchQuery } });
-      this.router.navigate(['/map'], { queryParams: { q: this.searchQuery } });
-      this.router.navigate(['/login'], { queryParams: { q: this.searchQuery } });
-    }
   }
 }

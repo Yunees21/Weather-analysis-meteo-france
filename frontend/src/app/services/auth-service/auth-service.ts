@@ -7,37 +7,31 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-private tokenKey = 'token';
+  private tokenKey = 'token';
 
+  constructor(private api: ApiService) {}
 
-constructor(private api: ApiService) {}
+  login(mail: string, motDePasse: string): Observable<string> {
+    return this.api.login(mail, motDePasse).pipe(
+      tap((token: string) => {
+        localStorage.setItem(this.tokenKey, token);
+      })
+    );
+  }
 
+  register(user: any): Observable<string> {
+    return this.api.register(user);
+  }
 
-login(mail: string, motDePasse: string): Observable<string> {
-return this.api.login(mail, motDePasse).pipe(
-tap((token: string) => {
-localStorage.setItem(this.tokenKey, token);
-})
-);
-}
+  logout(): void {
+    localStorage.removeItem(this.tokenKey);
+  }
 
+  isLogged(): boolean {
+    return !!localStorage.getItem(this.tokenKey);
+  }
 
-register(user: any): Observable<string> {
-return this.api.register(user);
-}
-
-
-logout(): void {
-localStorage.removeItem(this.tokenKey);
-}
-
-
-isLogged(): boolean {
-return !!localStorage.getItem(this.tokenKey);
-}
-
-
-getToken(): string | null {
-return localStorage.getItem(this.tokenKey);
-}
+  getToken(): string | null {
+    return localStorage.getItem(this.tokenKey);
+  }
 }

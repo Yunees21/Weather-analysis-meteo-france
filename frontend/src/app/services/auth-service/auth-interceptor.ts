@@ -15,6 +15,6 @@ export class AuthInterceptor implements HttpInterceptor {
       });
       return next.handle(cloned);
     }
-    return next.handle(req);
+    return next.handle(req); // laisse passer si pas de token (routes publiques)
   }
 }
