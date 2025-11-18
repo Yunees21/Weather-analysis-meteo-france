@@ -47,10 +47,36 @@ public class UtilisateurServiceTest {
         Assertions.assertEquals("john.doe@mail.test", result.getMail());
         Assertions.assertEquals("ADMIN", result.getRoleUtilisateur());
 
-        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> {utilisateurService.getUtilisateurById(999);});
+        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> {
+            utilisateurService.getUtilisateurById(999);
+        });
     }
 
-    @Test 
+    @Test
+    void testGetUtilisateurByMail() throws Exception {
+        Utilisateur utilisateur = new Utilisateur();
+        utilisateur.setIdUtilisateur(1);
+        utilisateur.setPrenom("John");
+        utilisateur.setNom("Doe");
+        utilisateur.setMail("john.doe@mail.test");
+        utilisateur.setMotDePasse("trustN01");
+        utilisateur.setRoleUtilisateur("ADMIN");
+
+        Mockito.when(utilisateurRepository.findByMail("john.doe@mail.test")).thenReturn(Optional.of(utilisateur));
+
+        Utilisateur result = utilisateurService.getUtilisateurByMail("john.doe@mail.test");
+        Assertions.assertEquals(1, result.getIdUtilisateur());
+        Assertions.assertEquals("John", result.getPrenom());
+        Assertions.assertEquals("Doe", result.getNom());
+        Assertions.assertEquals("john.doe@mail.test", result.getMail());
+        Assertions.assertEquals("ADMIN", result.getRoleUtilisateur());
+
+        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> {
+            utilisateurService.getUtilisateurByMail("jane.doe@mail.test");
+        });
+    }
+
+    @Test
     void testGetAllUtilisateurs() throws Exception {
         Utilisateur utilisateur1 = new Utilisateur();
         utilisateur1.setIdUtilisateur(1);
