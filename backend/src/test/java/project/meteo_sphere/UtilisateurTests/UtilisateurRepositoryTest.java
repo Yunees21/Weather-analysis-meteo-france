@@ -1,5 +1,6 @@
 package project.meteo_sphere.UtilisateurTests;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Assertions;
@@ -40,5 +41,29 @@ public class UtilisateurRepositoryTest {
 
         Optional<Utilisateur> not_found = utilisateurRepository.findById(999);
         Assertions.assertFalse(not_found.isPresent());
+    }
+
+    @Test
+    void testFindAll() {
+        Utilisateur utilisateur1 = new Utilisateur();
+        utilisateur1.setPrenom("John");
+        utilisateur1.setNom("Doe");
+        utilisateur1.setMail("john.doe@mail.test");
+        utilisateur1.setMotDePasse("trustN01");
+        utilisateur1.setRoleUtilisateur("USER");
+        entityManager.persistAndFlush(utilisateur1);
+
+        Utilisateur utilisateur2 = new Utilisateur();
+        utilisateur2.setPrenom("Jane");
+        utilisateur2.setNom("Doe");
+        utilisateur2.setMail("jane.doe@mail.test");
+        utilisateur2.setMotDePasse("trustN01");
+        utilisateur2.setRoleUtilisateur("ADMIN");
+        entityManager.persistAndFlush(utilisateur2);
+
+        List<Utilisateur> utilisateurs = utilisateurRepository.findAll();
+        Assertions.assertEquals(2, utilisateurs.size());
+        Assertions.assertTrue(utilisateurs.stream().anyMatch(u -> u.getMail().equals("john.doe@mail.test")));
+        Assertions.assertTrue(utilisateurs.stream().anyMatch(u -> u.getMail().equals("jane.doe@mail.test")));
     }
 }
