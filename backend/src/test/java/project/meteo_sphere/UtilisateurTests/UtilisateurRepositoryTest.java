@@ -65,6 +65,20 @@ public class UtilisateurRepositoryTest {
     }
 
     @Test
+    void testExistsByMail() {
+        Utilisateur utilisateur = new Utilisateur();
+        utilisateur.setPrenom("John");
+        utilisateur.setNom("Doe");
+        utilisateur.setMail("john.doe@mail.test");
+        utilisateur.setMotDePasse("trustN01");
+        utilisateur.setRoleUtilisateur("ADMIN");
+        entityManager.persistAndFlush(utilisateur);
+
+        Assertions.assertTrue(utilisateurRepository.existsByMail(utilisateur.getMail()));
+        Assertions.assertFalse(utilisateurRepository.existsByMail("jane.doe@mail.test"));
+    }
+
+    @Test
     void testFindAll() {
         Utilisateur utilisateur1 = new Utilisateur();
         utilisateur1.setPrenom("John");
