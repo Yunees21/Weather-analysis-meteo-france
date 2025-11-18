@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth-service/auth-service';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +8,7 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-register',
-  imports: [RouterModule, FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './register.html',
   styleUrl: './register.scss'
 })
@@ -66,7 +65,7 @@ export class Register {
 
         // Redirection après la durée du toast
         setTimeout(() => {
-          this.router.navigate(['/login']);
+          this.router.navigate(['']);
         }, 2000);
       },
       error: (err) => {
@@ -78,6 +77,6 @@ export class Register {
 
   // Redirection vers login
   goToLogin(): void {
-    this.router.navigate(['/login']);
+    this.router.navigate(['']);
   }
 }

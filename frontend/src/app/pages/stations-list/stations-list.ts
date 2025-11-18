@@ -3,10 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Station } from '../../models/station/station.model';
-import { Observation } from '../../models/observation/observation.model';
-
 import { ApiService } from '../../services/api-service/api-service';
-
 import { forkJoin } from 'rxjs';
 
 interface TempStats {
@@ -15,9 +12,9 @@ interface TempStats {
   max?: number;
 }
 
-
 @Component({
   selector: 'app-stations-list',
+  standalone: true,
   imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './stations-list.html',
   styleUrls: ['./stations-list.scss']
@@ -27,8 +24,8 @@ export class StationsList implements OnInit {
   stations: Station[] = [];
   filteredStations: Station[] = [];
   statsMap: { [id: number]: TempStats } = {};
-  displayedCount = 4;  // afficher seulement 4 au départ
-  searchTerm = '';     // barre de recherche
+  displayedCount = 4;
+  searchTerm = '';
 
   constructor(private api: ApiService, private cd: ChangeDetectorRef) {}
 
@@ -36,9 +33,8 @@ export class StationsList implements OnInit {
     this.api.getAllStations().subscribe({
       next: stations => {
         this.stations = stations;
-        this.filteredStations = stations; // filtrage initial
+        this.filteredStations = stations;
 
-        // charger les stats pour chaque station
         stations.forEach(station => {
           const id = station.idStation;
           if (id != null) {
@@ -63,19 +59,32 @@ export class StationsList implements OnInit {
   }
 
   getStats(idStation: number): TempStats {
-    return this.statsMap[idStation] || { moyenne: undefined, min: undefined, max: undefined };
+    return this.statsMap[idStation] ?? {};
   }
 
   loadMore() {
-    this.displayedCount += 4; // ajouter 4 stations à chaque clic
+    this.displayedCount += 4;
+  }
+
+  normalize(str: string = ''): string {
+    return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
 
   onSearch() {
-    const term = this.searchTerm.toLowerCase();
+    const term = this.normalize(this.searchTerm);
+
+    if (!term.trim()) {
+      this.filteredStations = this.stations;
+      this.displayedCount = 4;
+      return;
+    }
+
     this.filteredStations = this.stations.filter(station =>
-      station.nom.toLowerCase().includes(term) ||
-      station.departement?.nom?.toLowerCase().includes(term)
+      this.normalize(station.nom).includes(term) ||
+      this.normalize(station.departement?.nom).includes(term) ||
+      this.normalize(station.departement?.region?.nom).includes(term)
     );
-    this.displayedCount = 4; // reset affichage après filtrage
+
+    this.displayedCount = this.filteredStations.length;
   }
 }

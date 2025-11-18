@@ -15,7 +15,7 @@ import { AuthService } from '../../services/auth-service/auth-service';
 })
 export class LoginComponent {
   
-   mail: string = '';
+  mail: string = '';
   motDePasse: string = '';
 
   // Toast
@@ -51,15 +51,18 @@ export class LoginComponent {
       next: (res: any) => {
         console.log("Réponse login:", res);
 
-        // Selon ce que ton backend renvoie
-        const token = res.token || res;
+        const token = res.token || res; 
 
         if (token) {
           localStorage.setItem('token', token);
           this.showToast("Connexion réussie !", "success");
 
+          // Redirection vers le layout privé
           setTimeout(() => {
-            this.router.navigate(['/liststations']);
+            this.router.navigate(['/home']); 
+
+            
+            
           }, 1500);
         } else {
           this.showToast("Erreur lors de la connexion.", "error");
