@@ -39,7 +39,7 @@ public class UtilisateurRepositoryTest {
         Assertions.assertEquals("Doe", found.get().getNom());
         Assertions.assertEquals("ADMIN", found.get().getRoleUtilisateur());
 
-        Optional<Utilisateur> not_found = utilisateurRepository.findById(999);
+        Optional<Utilisateur> not_found = utilisateurRepository.findByMail("jane.doe@mail.test");
         Assertions.assertFalse(not_found.isPresent());
     }
 
