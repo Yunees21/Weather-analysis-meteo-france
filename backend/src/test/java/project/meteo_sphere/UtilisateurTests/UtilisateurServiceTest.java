@@ -1,5 +1,6 @@
 package project.meteo_sphere.UtilisateurTests;
 
+import java.lang.StackWalker.Option;
 import java.util.List;
 import java.util.Optional;
 
@@ -53,15 +54,17 @@ public class UtilisateurServiceTest {
         Mockito.when(passwordEncoder.encode("trustN01")).thenReturn("ENCODED");
 
         Mockito.when(utilisateurRepository.save(utilisateur1)).thenReturn(utilisateur1);
-    
+
         Utilisateur result = utilisateurService.addUtilisateur(utilisateur1);
-        
+
         Assertions.assertEquals("john.doe@mail.test", result.getMail());
         Assertions.assertEquals("ENCODED", result.getMotDePasse());
         Mockito.verify(utilisateurRepository).existsByMail("john.doe@mail.test");
         Mockito.verify(utilisateurRepository).save(utilisateur1);
 
-        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> {utilisateurService.addUtilisateur(utilisateur2);});
+        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> {
+            utilisateurService.addUtilisateur(utilisateur2);
+        });
     }
 
     @Test
@@ -140,5 +143,42 @@ public class UtilisateurServiceTest {
         Assertions.assertEquals(2, result.size());
         Assertions.assertTrue(result.stream().anyMatch(u -> u.getMail().equals("john.doe@mail.test")));
         Assertions.assertTrue(result.stream().anyMatch(u -> u.getMail().equals("jane.doe@mail.test")));
+    }
+
+    @Test
+    void testUpdateUtilisateur() {
+        Utilisateur old = new Utilisateur();
+        old.setIdUtilisateur(1);
+        old.setPrenom("John");
+        old.setNom("Doe");
+        old.setMail("john.doe@mail.test");
+        old.setMotDePasse("password1234");
+        old.setRoleUtilisateur("USER");
+
+        Utilisateur updated = new Utilisateur();
+        updated.setPrenom("Jane");
+        updated.setNom("Dah");
+        updated.setMotDePasse("trustN01");
+
+        Mockito.when(utilisateurRepository.findById(1)).thenReturn(Optional.of(old));
+        Mockito.when(utilisateurRepository.findById(2)).thenReturn(Optional.empty());
+
+        Mockito.when(passwordEncoder.encode("trustN01")).thenReturn("ENCODED");
+
+        Mockito.when(utilisateurRepository.save(old)).thenReturn(old);
+
+        Utilisateur result = utilisateurService.updateUtilisateur(1, updated);
+
+        Assertions.assertEquals("Jane", result.getPrenom());
+        Assertions.assertEquals("Dah", result.getNom());
+        Assertions.assertEquals("john.doe@mail.test", result.getMail());
+        Assertions.assertEquals("ENCODED", result.getMotDePasse());
+        Assertions.assertEquals("USER", result.getRoleUtilisateur());
+
+        Mockito.verify(utilisateurRepository).save(old);
+
+        Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> {
+            utilisateurService.updateUtilisateur(2, updated);
+        });
     }
 }
