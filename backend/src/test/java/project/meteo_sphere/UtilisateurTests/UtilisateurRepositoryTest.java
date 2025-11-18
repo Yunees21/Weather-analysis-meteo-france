@@ -23,6 +23,27 @@ public class UtilisateurRepositoryTest {
     private UtilisateurRepository utilisateurRepository;
 
     @Test
+    void testFindByMail() {
+        Utilisateur utilisateur = new Utilisateur();
+        utilisateur.setPrenom("John");
+        utilisateur.setNom("Doe");
+        utilisateur.setMail("john.doe@mail.test");
+        utilisateur.setMotDePasse("trustN01");
+        utilisateur.setRoleUtilisateur("ADMIN");
+        entityManager.persistAndFlush(utilisateur);
+
+        Optional<Utilisateur> found = utilisateurRepository.findByMail(utilisateur.getMail());
+        Assertions.assertTrue(found.isPresent());
+        Assertions.assertEquals(utilisateur.getIdUtilisateur(), found.get().getIdUtilisateur());
+        Assertions.assertEquals("John", found.get().getPrenom());
+        Assertions.assertEquals("Doe", found.get().getNom());
+        Assertions.assertEquals("ADMIN", found.get().getRoleUtilisateur());
+
+        Optional<Utilisateur> not_found = utilisateurRepository.findById(999);
+        Assertions.assertFalse(not_found.isPresent());
+    }
+
+    @Test
     void testFindById() {
         Utilisateur utilisateur = new Utilisateur();
         utilisateur.setPrenom("John");
