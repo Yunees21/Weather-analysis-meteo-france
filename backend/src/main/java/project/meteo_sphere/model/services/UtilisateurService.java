@@ -2,7 +2,6 @@ package project.meteo_sphere.model.services;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -18,8 +17,7 @@ import project.meteo_sphere.repositories.UtilisateurRepository;
 @RequiredArgsConstructor
 public class UtilisateurService {
 
-    @Autowired
-    private UtilisateurRepository utilisateurRepository;
+    private final UtilisateurRepository utilisateurRepository;
 
     private final PasswordEncoder passwordEncoder;
 
