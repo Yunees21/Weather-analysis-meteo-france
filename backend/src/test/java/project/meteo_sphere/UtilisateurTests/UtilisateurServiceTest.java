@@ -1,5 +1,6 @@
 package project.meteo_sphere.UtilisateurTests;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Assertions;
@@ -47,5 +48,35 @@ public class UtilisateurServiceTest {
         Assertions.assertEquals("ADMIN", result.getRoleUtilisateur());
 
         Assertions.assertThrowsExactly(IllegalArgumentException.class, () -> {utilisateurService.getUtilisateurById(999);});
+    }
+
+    @Test 
+    void testGetAllUtilisateurs() throws Exception {
+        Utilisateur utilisateur1 = new Utilisateur();
+        utilisateur1.setIdUtilisateur(1);
+        utilisateur1.setPrenom("John");
+        utilisateur1.setNom("Doe");
+        utilisateur1.setMail("john.doe@mail.test");
+        utilisateur1.setMotDePasse("trustN01");
+        utilisateur1.setRoleUtilisateur("USER");
+
+        Utilisateur utilisateur2 = new Utilisateur();
+        utilisateur2.setIdUtilisateur(2);
+        utilisateur2.setPrenom("Jane");
+        utilisateur2.setNom("Doe");
+        utilisateur2.setMail("jane.doe@mail.test");
+        utilisateur2.setMotDePasse("trustN01");
+        utilisateur2.setRoleUtilisateur("ADMIN");
+
+        List<Utilisateur> utilisateurs = List.of(utilisateur1, utilisateur2);
+
+        Mockito.when(utilisateurRepository.findAll()).thenReturn(utilisateurs);
+
+        List<Utilisateur> result = utilisateurService.getAllUtilisateurs();
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(2, result.size());
+        Assertions.assertTrue(result.stream().anyMatch(u -> u.getMail().equals("john.doe@mail.test")));
+        Assertions.assertTrue(result.stream().anyMatch(u -> u.getMail().equals("jane.doe@mail.test")));
     }
 }
